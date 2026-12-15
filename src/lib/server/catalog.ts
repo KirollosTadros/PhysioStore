@@ -62,9 +62,9 @@ export const getCategoryTree = cache(async (): Promise<Category[]> => {
     .select("id, parent_id, slug, name_ar, name_en, description_ar, description_en, image_path, sort_order")
     .order("sort_order");
   if (error) throw new Error(error.message);
-  const all: (Category & { parentId: string | null })[] = (data ?? []).map((c) => ({
+  const parentOf = new Map<string, string | null>();
+  const all: Category[] = (data ?? []).map((c) => ({
     id: c.id,
-    parentId: c.parent_id,
     slug: c.slug,
     nameAr: c.name_ar,
     nameEn: c.name_en,
@@ -74,11 +74,13 @@ export const getCategoryTree = cache(async (): Promise<Category[]> => {
     sortOrder: c.sort_order,
     children: [],
   }));
-  const top = all.filter((c) => !c.parentId);
+  for (const c of data ?? []) parentOf.set(c.id, c.parent_id);
+  const top = all.filter((c) => !parentOf.get(c.id));
   for (const c of all) {
-    if (c.parentId) top.find((t) => t.id === c.parentId)?.children.push(c);
+    const parent = parentOf.get(c.id);
+    if (parent) top.find((t) => t.id === parent)?.children.push(c);
   }
-  return top.map(({ parentId: _p, ...rest }) => rest);
+  return top;
 });
 
 export const getCategoryCounts = cache(async (): Promise<Record<string, number>> => {
@@ -191,10 +193,7 @@ export async function getProductsByIds(ids: string[]): Promise<ProductCardData[]
     .in("id", ids.slice(0, 50))
     .eq("status", "published");
   if (error) throw new Error(error.message);
-  return (data as unknown as DetailRow[]).map((r) => {
-    const { images: _i, categories: _c, bodyParts: _b, specs: _s, descriptionAr: _da, descriptionEn: _de, sku: _sku, modelNumber: _m, ...card } = mapProductDetail(r);
-    return card;
-  });
+  return (data as unknown as DetailRow[]).map((r) => toCard(mapProductDetail(r)));
 }
 
 export async function getSimilarProducts(product: ProductDetail, limit = 4): Promise<ProductCardData[]> {
@@ -233,4 +232,9 @@ export async function getSuggestions(q: string, limit = 6) {
   if (q.trim().length < 2) return [];
   const r = await listProducts({ q, pageSize: limit, sort: "relevance" });
   return r.items.map((p) => ({ slug: p.slug, nameAr: p.nameAr, nameEn: p.nameEn, brand: p.brand?.name ?? null, image: p.image?.path ?? null, priceMin: p.priceMin, priceMax: p.priceMax }));
+}
+
+function toCard(p: ProductDetail): ProductCardData {
+  const { id, slug, nameAr, nameEn, shortAr, shortEn, priceMin, priceMax, availability, warrantyMonths, brand, image } = p;
+  return { id, slug, nameAr, nameEn, shortAr, shortEn, priceMin, priceMax, availability, warrantyMonths, brand, image };
 }

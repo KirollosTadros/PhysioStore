@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -41,10 +42,10 @@ export function ForgotPasswordForm() {
 
 export function ResetPasswordForm() {
   const t = useTranslations("auth");
-  const locale = useLocale();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const router = useRouter();
   return (
     <form
       className="space-y-5"
@@ -54,7 +55,7 @@ export function ResetPasswordForm() {
         const { error: err } = await getSupabaseBrowserClient().auth.updateUser({ password });
         if (err) return setError(t("genericError"));
         setDone(true);
-        window.setTimeout(() => window.location.assign(`/${locale}/account/orders`), 1200);
+        window.setTimeout(() => router.push("/account/orders"), 1200);
       }}
     >
       {done && <FormAlert tone="success">{t("passwordSaved")}</FormAlert>}

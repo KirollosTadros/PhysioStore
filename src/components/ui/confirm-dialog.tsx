@@ -1,5 +1,5 @@
 "use client";
-import { useRef, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Button } from "./button";
 
 /** Accessible confirmation using the native <dialog> (focus trap, Esc to close). */
@@ -20,28 +20,29 @@ export function ConfirmDialog({
   onConfirm: () => void | Promise<void>;
   danger?: boolean;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const id = useId();
+  const dialog = () => document.getElementById(id) as HTMLDialogElement | null;
   return (
     <>
-      {trigger(() => ref.current?.showModal())}
+      {trigger(() => dialog()?.showModal())}
       <dialog
-        ref={ref}
-        aria-labelledby="confirm-title"
+        id={id}
+        aria-labelledby={`${id}-title`}
         className="m-auto w-[min(92vw,420px)] rounded-[14px] bg-surface p-0 shadow-menu backdrop:bg-ink/40"
       >
         <div className="p-6">
-          <h2 id="confirm-title" className="text-[20px] font-semibold">
+          <h2 id={`${id}-title`} className="text-[20px] font-semibold">
             {title}
           </h2>
           <p className="mt-2 text-muted">{body}</p>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
-            <Button variant="secondary" onClick={() => ref.current?.close()} autoFocus>
+            <Button variant="secondary" onClick={() => dialog()?.close()} autoFocus>
               {cancelLabel}
             </Button>
             <Button
               variant={danger ? "danger" : "primary"}
               onClick={async () => {
-                ref.current?.close();
+                dialog()?.close();
                 await onConfirm();
               }}
             >

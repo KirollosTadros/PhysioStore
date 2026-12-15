@@ -32,10 +32,8 @@ export function SearchBox({ className, defaultValue = "", id }: { className?: st
 
   useEffect(() => {
     const term = q.trim();
-    if (term.length < 2) {
-      setItems([]);
-      return;
-    }
+    // Short terms show nothing (showList checks the length), so no request and no state change.
+    if (term.length < 2) return;
     const req = ++reqRef.current;
     const timer = window.setTimeout(async () => {
       try {
