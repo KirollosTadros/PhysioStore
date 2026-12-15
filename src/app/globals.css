@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Section 10 design tokens */
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-deep: #0b3f3c;
+  --color-primary-tint: #ddf1ee;
+  --color-accent: #f4a340;
+  --color-accent-soft: #fdeed9;
+  --color-ink: #12302e;
+  --color-muted: #4b6462;
+  --color-background: #f5faf9;
+  --color-surface: #ffffff;
+  --color-border: #d5e3e1;
+  --color-border-input: #78908d;
+
+  --color-info-fg: #1e4e8c;
+  --color-info-bg: #e0edfb;
+  --color-warning-fg: #92400e;
+  --color-warning-bg: #fef3c7;
+  --color-success-fg: #166534;
+  --color-success-bg: #dcfce7;
+  --color-danger-fg: #b42318;
+  --color-danger-bg: #fee4e2;
+  --color-neutral-fg: #4b6462;
+  --color-neutral-bg: #e8efee;
+
+  --font-sans: var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 14px;
+
+  --shadow-menu: 0 12px 32px -8px rgb(18 48 46 / 0.18), 0 2px 6px rgb(18 48 46 / 0.06);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.7;
+  }
+
+  /* Never add letter spacing to Arabic: it breaks the joined letters. */
+  html[lang="ar"] * {
+    letter-spacing: 0 !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-primary-tint);
+    color: var(--color-ink);
+  }
+
+  /* Phone numbers and prices stay left-to-right inside Arabic text. */
+  .ltr-nums {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 32px;
+    }
+  }
+
+  .text-page-heading {
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .text-section-heading {
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .text-card-title {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  @media (min-width: 1024px) {
+    .text-page-heading {
+      font-size: 44px;
+      line-height: 1.12;
+    }
+    .text-section-heading {
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    .text-card-title {
+      font-size: 17px;
+    }
+  }
+  html[lang="en"] .text-page-heading,
+  html[lang="en"] .text-section-heading {
+    letter-spacing: -0.02em;
+  }
+  html[lang="ar"] .text-page-heading,
+  html[lang="ar"] .text-section-heading {
+    line-height: 1.35;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  html[lang="en"] .eyebrow {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  /* Subtle clinical grid used behind hero art. */
+  .bg-clinical-grid {
+    background-image:
+      linear-gradient(to right, rgb(15 118 110 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(15 118 110 / 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .plinth {
+    background:
+      radial-gradient(120% 85% at 50% 100%, rgb(15 118 110 / 0.10), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #eef6f5 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
