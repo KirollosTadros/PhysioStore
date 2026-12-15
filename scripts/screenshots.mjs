@@ -18,7 +18,19 @@ const pages = [
   { name: "home", path: "" },
   { name: "product", path: "/products/medora-sonic-3-ultrasound" },
   { name: "listing", path: "/products" },
+  { name: "listing-filtered", path: "/products?category=supports&bodyPart=knee&minPrice=500&sort=price_asc" },
+  {
+    name: "filters-open",
+    path: "/products?bodyPart=knee",
+    widths: [360, 768],
+    action: async (page) => {
+      await page.locator("button[aria-haspopup=dialog]:visible").first().click();
+      await page.waitForTimeout(200);
+    },
+    viewportOnly: true,
+  },
   { name: "category", path: "/categories/supports" },
+  { name: "subcategory", path: "/categories/knee-supports" },
   { name: "search", path: "/search?q=%D8%A7%D8%AC%D9%87%D8%B2%D9%87" },
   { name: "search-empty", path: "/search?q=zzzzqqq" },
   { name: "cart", path: "/cart", cart: true },
@@ -92,7 +104,7 @@ for (const p of pages) {
     continue;
   }
   for (const locale of locales) {
-    for (const width of widths) {
+    for (const width of p.widths ?? widths) {
       const page = await ctx.newPage();
       await page.setViewportSize({ width, height: width < 500 ? 780 : 900 });
       await page.goto(`${BASE}/${locale}`, { waitUntil: "domcontentloaded" });
@@ -116,10 +128,11 @@ for (const p of pages) {
       });
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(250);
+      if (p.action) await p.action(page);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 0) console.log(`  OVERFLOW ${p.name} ${locale} ${width}: ${overflow}px`);
       const file = join(outDir, `${p.name}-${locale}-${width}.png`);
-      await page.screenshot({ path: file, fullPage: true });
+      await page.screenshot({ path: file, fullPage: !p.viewportOnly });
       count++;
       console.log(`${res?.status()} ${p.name} ${locale} ${width}`);
       await page.close();
