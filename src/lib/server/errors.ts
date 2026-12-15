@@ -14,6 +14,7 @@ export type ErrorCode =
   | "PRODUCT_UNAVAILABLE"
   | "PRODUCT_INCOMPLETE"
   | "LAST_ADMIN"
+  | "ACTIVE_ORDERS"
   | "CONFLICT"
   | "RATE_LIMITED"
   | "INTERNAL";
@@ -32,6 +33,7 @@ const STATUS: Record<ErrorCode, number> = {
   PRODUCT_UNAVAILABLE: 409,
   PRODUCT_INCOMPLETE: 409,
   LAST_ADMIN: 409,
+  ACTIVE_ORDERS: 409,
   CONFLICT: 409,
   RATE_LIMITED: 429,
   INTERNAL: 500,
@@ -51,6 +53,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   PRODUCT_UNAVAILABLE: "One or more products are no longer available.",
   PRODUCT_INCOMPLETE: "The product is missing required information.",
   LAST_ADMIN: "The last remaining admin cannot be demoted.",
+  ACTIVE_ORDERS: "Finish or cancel orders in progress before deleting your account.",
   CONFLICT: "This conflicts with the current state.",
   RATE_LIMITED: "Too many requests. Please wait a moment.",
   INTERNAL: "Something went wrong.",
