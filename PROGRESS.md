@@ -9,9 +9,9 @@ Branch: `overnight-build`. Local stack: `supabase start` (images already pulled)
 - DB: schema, RLS, business-rule functions, search, storage, cron (supabase/migrations).
 - Auth pages: sign-in, register, forgot/reset password, MFA (TOTP), OAuth callback.
 - Customer API: orders, cancel, requote, accept/decline quotes. Public catalogue API.
+- [x] **M2 done**: Vitest suites (unit, DB/RLS, API with Bearer tokens) = 101 passing; `/me`, `/me/addresses`, account deletion; lint, typecheck, build clean; CI workflow at `ci/github-actions-ci.yml` (B3); private GitHub repo `KirollosTadros/physio-store`.
 
 ## Next
-- M2: vitest + RLS/permission tests, lint, build, profiles/roles API, Playwright setup.
 - M3: listing/category/search pages, admin products (add/edit/duplicate/archive/images/preview), categories/brands admin.
 - M4: cart, checkout, complete profile, addresses, order pages, emails (outbox + sender job).
 - M5: admin dashboard, waiting list, quote editor, providers, statuses, notes, payments, audit log, users/roles.

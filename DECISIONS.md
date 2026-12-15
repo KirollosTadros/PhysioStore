@@ -17,3 +17,6 @@ Each item is a choice I made without being able to ask. Change any of them freel
 | D11 | Payment | Cash on delivery only; staff record cash received (`record_cash_payment`). | Spec v1. |
 | D12 | Search | Category names are included in each product's search text, so `اجهزه` finds products in "أجهزة TENS و EMS" (acceptance test 11). Typos tolerated with `pg_trgm` word similarity ≥ 0.45. | SRC-1..4. |
 | D13 | Extra error code | `QUOTE_REPLACED` (409) when accepting a replaced quote version. | Clearer than `INVALID_STATUS`. |
+| D14 | Account deletion | `DELETE /api/v1/me` needs the body `{"confirm": true}`. It is refused (409 `ACTIVE_ORDERS`) while an order is accepted, preparing or shipped. Open requests are cancelled and open quotes declined first, so staff do not work on them. The last admin cannot delete their account. | ACC-7 without losing in-progress deliveries. |
+| D15 | Addresses | Up to 10 per customer. The first is the default automatically; setting a new default unsets the old one, and deleting the default promotes the newest remaining address. Enforced by database triggers. | ACC-6; avoids a race between two writes. |
+| D16 | GitHub | Created the **private** repo `KirollosTadros/physio-store` and pushed `overnight-build` only. No `main` branch was pushed and nothing was deployed. | Brief allows a private repo. |

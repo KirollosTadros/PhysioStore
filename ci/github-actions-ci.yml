@@ -1,3 +1,4 @@
+# Move to .github/workflows/ci.yml to enable (the overnight gh token had no "workflow" scope). See BLOCKERS.md B3.
 name: CI
 on:
   push:
