@@ -20,7 +20,9 @@ const nextConfig: NextConfig = {
     ],
   },
   poweredByHeader: false,
+  devIndicators: false,
   turbopack: {
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

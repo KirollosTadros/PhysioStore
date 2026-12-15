@@ -229,5 +229,8 @@ const images = {
 
 for (const [slug, svg] of Object.entries(images)) {
   writeFileSync(join(out, `${slug}.svg`), svg.trim() + "\n");
+  // Second gallery view: a closer crop of the same render.
+  const detail = svg.replace('viewBox="0 0 800 800"', 'viewBox="170 150 460 460"');
+  writeFileSync(join(out, `${slug}-detail.svg`), detail.trim() + "\n");
 }
 console.log(`Wrote ${Object.keys(images).length} images to ${out}`);

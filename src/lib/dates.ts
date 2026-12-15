@@ -1,0 +1,29 @@
+import type { Locale } from "@/i18n/routing";
+
+// Times are stored in UTC and shown in Cairo time, with digits 0–9 in both languages.
+const tz = "Africa/Cairo";
+
+function parts(iso: string, locale: Locale, opts: Intl.DateTimeFormatOptions) {
+  const loc = locale === "ar" ? "ar-EG-u-nu-latn" : "en-US";
+  return new Intl.DateTimeFormat(loc, { timeZone: tz, ...opts }).format(new Date(iso));
+}
+
+/** "18 Dec, 5:00 PM" / "18 ديسمبر، 5:00 م" */
+export function formatDateTime(iso: string, locale: Locale) {
+  const day = parts(iso, locale, { day: "numeric" });
+  const month = parts(iso, locale, { month: "short" });
+  const time = parts(iso, locale, { hour: "numeric", minute: "2-digit", hour12: true });
+  return locale === "ar" ? `${day} ${month}، ${time}` : `${day} ${month}, ${time}`;
+}
+
+/** "18 Dec 2026" / "18 ديسمبر 2026" */
+export function formatDate(iso: string, locale: Locale) {
+  const day = parts(iso, locale, { day: "numeric" });
+  const month = parts(iso, locale, { month: "short" });
+  const year = parts(iso, locale, { year: "numeric" });
+  return `${day} ${month} ${year}`;
+}
+
+export function hoursUntil(iso: string, now = Date.now()) {
+  return (new Date(iso).getTime() - now) / 3600e3;
+}

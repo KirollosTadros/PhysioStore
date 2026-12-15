@@ -1,0 +1,130 @@
+// Screenshot review loop: every page in Arabic and English at 360, 768 and 1440 px.
+// Usage: node scripts/screenshots.mjs <round-name> [pageFilter] [--scale=2]
+// Pages that need a signed-in customer use the demo account created by
+// `npm run demo:seed` (credentials in scripts/demo-accounts.mjs).
+import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { DEMO_CUSTOMER, DEMO_ADMIN, totp, readDemoFile } from "./demo-accounts.mjs";
+
+const BASE = process.env.BASE_URL ?? "http://localhost:3000";
+const round = process.argv[2] ?? "round-1";
+const filter = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null;
+const scale = Number((process.argv.find((a) => a.startsWith("--scale=")) ?? "--scale=1").split("=")[1]);
+const widths = [360, 768, 1440];
+const locales = ["ar", "en"];
+
+const pages = [
+  { name: "home", path: "" },
+  { name: "product", path: "/products/medora-sonic-3-ultrasound" },
+  { name: "listing", path: "/products" },
+  { name: "category", path: "/categories/supports" },
+  { name: "search", path: "/search?q=%D8%A7%D8%AC%D9%87%D8%B2%D9%87" },
+  { name: "search-empty", path: "/search?q=zzzzqqq" },
+  { name: "cart", path: "/cart", cart: true },
+  { name: "cart-empty", path: "/cart" },
+  { name: "sign-in", path: "/sign-in" },
+  { name: "register", path: "/register" },
+  { name: "checkout", path: "/checkout", cart: true, auth: "customer" },
+  { name: "quote", path: "/account/orders/{quotedOrder}", auth: "customer" },
+  { name: "quote-above", path: "/account/orders/{aboveOrder}", auth: "customer" },
+  { name: "orders", path: "/account/orders", auth: "customer" },
+  { name: "addresses", path: "/account/addresses", auth: "customer" },
+  { name: "admin-dashboard", path: "/admin", auth: "admin" },
+  { name: "admin-orders", path: "/admin/orders", auth: "admin" },
+  { name: "admin-order", path: "/admin/orders/{checkingOrder}", auth: "admin" },
+  { name: "admin-products", path: "/admin/products", auth: "admin" },
+  { name: "admin-product-new", path: "/admin/products/new", auth: "admin" },
+  { name: "admin-product-edit", path: "/admin/products/{editProduct}", auth: "admin" },
+];
+
+const outDir = join(process.cwd(), "screenshots", round);
+mkdirSync(outDir, { recursive: true });
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+
+async function signIn(context, who) {
+  const page = await context.newPage();
+  const account = who === "admin" ? DEMO_ADMIN : DEMO_CUSTOMER;
+  await page.goto(`${BASE}/en/sign-in`);
+  await page.getByLabel("Email").fill(account.email);
+  await page.getByLabel("Password").fill(account.password);
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  if (who === "admin") {
+    await page.waitForURL(/mfa/, { timeout: 15000 });
+    await page.getByLabel(/code/i).fill(totp(account.totpSecret));
+    await page.getByRole("button", { name: /verify/i }).click();
+  }
+  await page.waitForURL((u) => !u.pathname.includes("sign-in") && !u.pathname.includes("mfa"), { timeout: 15000 });
+  await page.close();
+}
+
+const ids = readDemoFile("ids.json");
+
+const contexts = {};
+async function contextFor(auth) {
+  const key = auth ?? "anon";
+  if (contexts[key]) return contexts[key];
+  const ctx = await browser.newContext({ deviceScaleFactor: scale, reducedMotion: "reduce" });
+  if (auth) await signIn(ctx, auth);
+  contexts[key] = ctx;
+  return ctx;
+}
+
+let count = 0;
+for (const p of pages) {
+  if (filter && !p.name.match(new RegExp(filter))) continue;
+  let path = p.path;
+  let missing = false;
+  path = path.replace(/\{(\w+)\}/g, (_, k) => {
+    if (!ids[k]) missing = true;
+    return ids[k] ?? "";
+  });
+  if (missing) {
+    console.log(`skip ${p.name}: demo id missing`);
+    continue;
+  }
+  let ctx;
+  try {
+    ctx = await contextFor(p.auth);
+  } catch (e) {
+    console.log(`skip ${p.name}: sign-in failed (${e.message.split("\n")[0]})`);
+    continue;
+  }
+  for (const locale of locales) {
+    for (const width of widths) {
+      const page = await ctx.newPage();
+      await page.setViewportSize({ width, height: width < 500 ? 780 : 900 });
+      await page.goto(`${BASE}/${locale}`, { waitUntil: "domcontentloaded" });
+      await page.evaluate((withCart) => {
+        if (withCart) {
+          localStorage.setItem("physio.cart.v1", JSON.stringify(window.__demoCart ?? []));
+        } else localStorage.removeItem("physio.cart.v1");
+      }, false);
+      if (p.cart && ids.cart) {
+        await page.evaluate((cart) => localStorage.setItem("physio.cart.v1", JSON.stringify(cart)), ids.cart);
+      }
+      const res = await page.goto(`${BASE}/${locale}${path}`, { waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      // Scroll through the page so lazy images load, then return to the top.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(250);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (overflow > 0) console.log(`  OVERFLOW ${p.name} ${locale} ${width}: ${overflow}px`);
+      const file = join(outDir, `${p.name}-${locale}-${width}.png`);
+      await page.screenshot({ path: file, fullPage: true });
+      count++;
+      console.log(`${res?.status()} ${p.name} ${locale} ${width}`);
+      await page.close();
+    }
+  }
+}
+await browser.close();
+console.log(`${count} screenshots in ${outDir}`);

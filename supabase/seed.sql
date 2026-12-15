@@ -100,7 +100,7 @@ from (values
    'A handheld 1 MHz device with an automatic timer and safety cut-off when skin contact is lost. Suited to continuing treatment at home under your therapist''s plan.',
    6500, 8000, 12,
    '[{"labelEn":"Frequency","labelAr":"التردد","valueEn":"1 MHz","valueAr":"1 ميجاهرتز"},{"labelEn":"Timer","labelAr":"المؤقت","valueEn":"5, 10, 15 minutes","valueAr":"5 و10 و15 دقيقة"},{"labelEn":"Weight","labelAr":"الوزن","valueEn":"240 g","valueAr":"240 جم"}]',
-   'available', false, 20),
+   'available', true, 20),
   ('lumora-hil-12-laser', 'LUM-HIL12', 'HIL-12', 'lumora',
    'نظام لومورا HIL 12 للعلاج بالليزر عالي الشدة', 'Lumora HIL 12 High-Intensity Laser System',
    'ليزر عالي الشدة بقوة 12 واط للعيادات والمراكز.', '12 W high-intensity laser for clinics and centres.',
@@ -140,7 +140,7 @@ from (values
    'A lower back belt with four flexible rear stays and double pull straps to adjust compression. Suited to long working hours, sitting and recovery from back pain.',
    650, 900, 6,
    '[{"labelEn":"Sizes","labelAr":"المقاسات","valueEn":"M, L, XL","valueAr":"M وL وXL"},{"labelEn":"Stays","labelAr":"الدعامات","valueEn":"4 flexible","valueAr":"4 مرنة"}]',
-   'available', false, 12),
+   'available', true, 12),
   ('ortholine-wrist-splint', 'ORT-WRIST', 'WS-30', 'ortholine',
    'جبيرة أورثولاين للرسغ', 'Ortholine Wrist Splint',
    'جبيرة رسغ بدعامة معدنية لمتلازمة النفق الرسغي.', 'Wrist splint with a metal stay for carpal tunnel syndrome.',
@@ -193,7 +193,9 @@ from (values
 join public.brands b on b.slug = v.brand;
 
 insert into public.product_images (product_id, path, alt_ar, alt_en, sort_order)
-select p.id, '/samples/' || p.slug || '.svg', p.name_ar, p.name_en, 0 from public.products p;
+select p.id, '/samples/' || p.slug || '.svg', p.name_ar, p.name_en, 0 from public.products p
+union all
+select p.id, '/samples/' || p.slug || '-detail.svg', p.name_ar || ' (تفاصيل)', p.name_en || ' (detail)', 1 from public.products p;
 
 insert into public.product_categories (product_id, category_id)
 select p.id, c.id
