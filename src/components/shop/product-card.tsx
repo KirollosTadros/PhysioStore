@@ -31,7 +31,7 @@ export function ProductCard({ product, locale, priority = false }: { product: Pr
             {name}
           </Link>
         </h3>
-        <PriceRange min={product.priceMin} max={product.priceMax} locale={locale} className="text-[15px] text-primary-deep md:text-[16px]" />
+        <PriceRange min={product.priceMin} max={product.priceMax} locale={locale} className="text-[13.5px] text-primary-deep sm:text-[15px] md:text-[16px]" />
         <div className="relative z-10 mt-auto pt-2">
           <AddToRequestButton productId={product.id} slug={product.slug} disabled={product.availability === "unavailable"} />
         </div>

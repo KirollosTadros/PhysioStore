@@ -72,7 +72,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
 
           {heroProduct && (
-            <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+            <div className="relative mx-auto w-full max-w-[460px] md:max-w-[520px] lg:max-w-none">
               <Link href={`/products/${heroProduct.slug}`} className="plinth relative block aspect-[5/4] overflow-hidden rounded-[22px] border border-border">
                 <Image
                   src={imageUrl(heroProduct.image?.path)}

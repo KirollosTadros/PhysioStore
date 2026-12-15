@@ -52,7 +52,7 @@ export async function SiteHeader() {
         <SearchBox id="search-mobile" />
       </div>
       <div className="hidden border-t border-border md:block">
-        <nav className="container-page" aria-label={tf("shop")}>
+        <nav className="container-page [mask-image:linear-gradient(to_left,transparent,black_32px)] rtl:[mask-image:linear-gradient(to_right,transparent,black_32px)] lg:[mask-image:none]" aria-label={tf("shop")}>
           <ul className="-mx-3 flex h-12 items-center gap-1 overflow-x-auto text-[15px]">
             {categories.map((c) => (
               <li key={c.id} className="shrink-0">

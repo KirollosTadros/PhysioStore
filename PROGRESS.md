@@ -1,0 +1,21 @@
+# Progress (resume from here)
+
+Branch: `overnight-build`. Local stack: `supabase start` (images already pulled), `npm run dev`, `npm run demo:seed`.
+
+## Done
+- [x] Step 1: Next.js 16 + Tailwind 4 theme (section 10 tokens), `/ar` + `/en` via next-intl, sample catalogue (seed.sql, SVG renders).
+- [x] Step 2: Home, product, quote review pages (`/account/orders/[id]`).
+- [x] Step 3: Screenshot loop x3 on those pages (`screenshots/design-r1..r3`).
+- DB: schema, RLS, business-rule functions, search, storage, cron (supabase/migrations).
+- Auth pages: sign-in, register, forgot/reset password, MFA (TOTP), OAuth callback.
+- Customer API: orders, cancel, requote, accept/decline quotes. Public catalogue API.
+
+## Next
+- M2: vitest + RLS/permission tests, lint, build, profiles/roles API, Playwright setup.
+- M3: listing/category/search pages, admin products (add/edit/duplicate/archive/images/preview), categories/brands admin.
+- M4: cart, checkout, complete profile, addresses, order pages, emails (outbox + sender job).
+- M5: admin dashboard, waiting list, quote editor, providers, statuses, notes, payments, audit log, users/roles.
+
+## How to check state
+- `npm run typecheck && npm run lint && npm test && npm run build`
+- `node scripts/screenshots.mjs <round> [regex]`
