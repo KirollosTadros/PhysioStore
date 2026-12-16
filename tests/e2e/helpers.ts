@@ -28,3 +28,34 @@ export async function signInAdmin(page: Page, next = "/en/admin") {
   await page.getByRole("button", { name: /verify/i }).click();
   await page.waitForURL((u) => !u.pathname.includes("/mfa") && !u.pathname.includes("sign-in"));
 }
+
+export const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+
+interface MailSummary {
+  ID: string;
+  Subject: string;
+  To: { Address: string }[];
+}
+
+/** Waits for a message to `to` whose subject matches, and returns its text and html. */
+export async function waitForMail(to: string, subject: RegExp = /./, timeoutMs = 30_000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const res = await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`);
+    const body = (await res.json()) as { messages: MailSummary[] };
+    const hit = body.messages.find((m) => subject.test(m.Subject));
+    if (hit) {
+      const msg = (await (await fetch(`${MAILPIT}/api/v1/message/${hit.ID}`)).json()) as { Text: string; HTML: string; Subject: string };
+      return msg;
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`No email to ${to} matching ${subject}`);
+}
+
+export async function firstPublishedProduct(): Promise<{ id: string; slug: string; name_ar: string }> {
+  const [p] = await sql<{ id: string; slug: string; name_ar: string }>(
+    "select id, slug, name_ar from products where status = 'published' and availability <> 'unavailable' order by created_at limit 1",
+  );
+  return p;
+}

@@ -239,6 +239,16 @@ otp_length = 6
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
+# Bilingual auth emails: Arabic by default, English when the user chose it at
+# sign-up (user metadata "language"). See DECISIONS.md D23.
+[auth.email.template.confirmation]
+subject = "أكّد بريدك الإلكتروني | Confirm your email – PhysioStore"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "إعادة تعيين كلمة المرور | Reset your password – PhysioStore"
+content_path = "./supabase/templates/recovery.html"
+
 # Use a production-ready SMTP server
 # [auth.email.smtp]
 # enabled = true

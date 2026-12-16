@@ -11,11 +11,14 @@ interface FieldShellProps {
   required?: boolean;
   optionalLabel?: string;
   className?: string;
+  /** Explicit id for the control (so the label stays linked). */
+  id?: string;
   children: (ids: { id: string; describedBy?: string; invalid: boolean }) => ReactNode;
 }
 
-export function FieldShell({ label, error, hint, required, optionalLabel, className, children }: FieldShellProps) {
-  const id = useId();
+export function FieldShell({ label, error, hint, required, optionalLabel, className, id: explicitId, children }: FieldShellProps) {
+  const autoId = useId();
+  const id = explicitId ?? autoId;
   const hintId = hint ? `${id}-hint` : undefined;
   const errId = error ? `${id}-err` : undefined;
   const describedBy = [hintId, errId].filter(Boolean).join(" ") || undefined;
@@ -47,7 +50,7 @@ export const TextField = forwardRef<HTMLInputElement, InputProps>(function TextF
   ref,
 ) {
   return (
-    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName}>
+    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName} id={props.id}>
       {({ id, describedBy, invalid }) => (
         <input
           ref={ref}
@@ -70,7 +73,7 @@ export const TextAreaField = forwardRef<HTMLTextAreaElement, TextareaProps>(func
   ref,
 ) {
   return (
-    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName}>
+    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName} id={props.id}>
       {({ id, describedBy, invalid }) => (
         <textarea
           ref={ref}
@@ -93,7 +96,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectProps>(function S
   ref,
 ) {
   return (
-    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName}>
+    <FieldShell label={label} error={error} hint={hint} required={required} optionalLabel={optionalLabel} className={wrapperClassName} id={props.id}>
       {({ id, describedBy, invalid }) => (
         <select
           ref={ref}
