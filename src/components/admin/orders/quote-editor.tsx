@@ -1,6 +1,6 @@
 "use client";
-import { useMemo, useState } from "react";
-import { AlertTriangle, History, Send } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { AlertTriangle, History, Plus, Search, Send, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,92 @@ interface Line {
   unitPrice: string;
   providerId: string;
   unitCost: string;
+}
+
+interface SubProduct {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  priceMin: number;
+  priceMax: number;
+}
+
+/** QUO-3: an alternative offered in place of an unavailable item. */
+interface Sub {
+  product: SubProduct;
+  quantity: number;
+  unitPrice: string;
+  providerId: string;
+  unitCost: string;
+}
+
+const amountText = (v: number | null | undefined) => (v != null ? formatAmount(v).replace(/,/g, "") : "");
+
+/** Searches published products to offer instead of an unavailable item. */
+function SubstitutePicker({ onPick, itemName }: { onPick: (p: SubProduct) => void; itemName: string }) {
+  const t = useTranslations("admin.quote");
+  const locale = useLocale() as "ar" | "en";
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [results, setResults] = useState<SubProduct[] | null>(null);
+  useEffect(() => {
+    const term = q.trim();
+    if (term.length < 2) return;
+    const handle = setTimeout(async () => {
+      const r = await api(`/api/v1/admin/substitutes?q=${encodeURIComponent(term)}`, "GET");
+      setResults(r.ok ? (r.data as SubProduct[]) : []);
+    }, 250);
+    return () => clearTimeout(handle);
+  }, [q]);
+  if (!open) {
+    return (
+      <Button variant="secondary" size="sm" className="mt-3" onClick={() => setOpen(true)}>
+        <Plus className="h-4 w-4" aria-hidden="true" />
+        {t("offerAlternative")}
+      </Button>
+    );
+  }
+  return (
+    <div className="mt-3 rounded-[10px] border border-border bg-surface p-3">
+      <label className="block">
+        <span className="mb-1 block text-[13px] font-semibold text-ink">{t("searchAlternative")}</span>
+        <span className="relative block">
+          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+          <input
+            type="search"
+            autoFocus
+            className={cn(inputClasses, "h-11 ps-9")}
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              if (e.target.value.trim().length < 2) setResults(null);
+            }}
+            aria-label={`${t("searchAlternative")} — ${itemName}`}
+          />
+        </span>
+      </label>
+      {results && (
+        <ul className="mt-2 divide-y divide-border">
+          {results.length === 0 && <li className="py-2 text-[13px] text-muted">{t("noAlternatives")}</li>}
+          {results.map((p) => (
+            <li key={p.id}>
+              <button
+                type="button"
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-[8px] px-2 text-start text-[14px] hover:bg-primary-tint"
+                onClick={() => onPick(p)}
+              >
+                <span className="font-semibold text-ink">{locale === "ar" ? p.nameAr : p.nameEn}</span>
+                <span className="shrink-0 text-[13px] tabular-nums text-muted">{formatPriceRange(p.priceMin, p.priceMax, locale)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Button variant="ghost" size="sm" className="mt-2" onClick={() => { setOpen(false); setQ(""); setResults(null); }}>
+        {t("cancel")}
+      </Button>
+    </div>
+  );
 }
 
 /**
@@ -51,6 +137,28 @@ export function QuoteEditor({
       };
     }),
   );
+  // Keyed by order item id. Prefilled from the last quote's substitutes.
+  const [subs, setSubs] = useState<Record<string, Sub>>(() => {
+    const out: Record<string, Sub> = {};
+    for (const q of last?.items ?? []) {
+      if (!q.isSubstitute || !q.productId || !q.orderItemId) continue;
+      out[q.orderItemId] = {
+        product: { id: q.productId, nameAr: q.nameAr, nameEn: q.nameEn, priceMin: q.estimateMin ?? 0, priceMax: q.estimateMax ?? 0 },
+        quantity: q.quantity,
+        unitPrice: amountText(q.unitPrice),
+        providerId: q.providerId ?? "",
+        unitCost: amountText(q.unitCost),
+      };
+    }
+    return out;
+  });
+  const setSub = (id: string, patch: Partial<Sub> | null) =>
+    setSubs((all) => {
+      const next = { ...all };
+      if (patch === null) delete next[id];
+      else next[id] = { ...next[id], ...patch } as Sub;
+      return next;
+    });
   const [fee, setFee] = useState(formatAmount(last?.deliveryFee ?? defaultDeliveryFee).replace(/,/g, ""));
   const [hours, setHours] = useState(String(defaultHours));
   const [note, setNote] = useState("");
@@ -78,9 +186,17 @@ export function QuoteEditor({
       else cost += c * item.quantity;
       if (p > item.priceMax) above++;
     });
+    for (const sub of Object.values(subs)) {
+      const parsed = parseEgpToPiasters(sub.unitPrice);
+      if (!parsed) pricesKnown = false;
+      subtotal += (parsed ?? 0) * sub.quantity;
+      const c = parseEgpToPiasters(sub.unitCost);
+      if (c == null) costKnown = false;
+      else cost += c * sub.quantity;
+    }
     const deliveryFee = parseEgpToPiasters(fee) ?? 0;
-    return { subtotal, deliveryFee, total: subtotal + deliveryFee, margin: costKnown && pricesKnown ? subtotal - cost : null, above, anyAvailable: lines.some((l) => l.isAvailable) };
-  }, [lines, fee, order.items]);
+    return { subtotal, deliveryFee, total: subtotal + deliveryFee, margin: costKnown && pricesKnown ? subtotal - cost : null, above, anyAvailable: lines.some((l) => l.isAvailable) || Object.keys(subs).length > 0 };
+  }, [lines, subs, fee, order.items]);
 
   function validate() {
     const e: Record<string, string> = {};
@@ -90,6 +206,12 @@ export function QuoteEditor({
         if (!p || p <= 0) e[`price-${i}`] = t("priceRequired");
       }
       if (l.unitCost && parseEgpToPiasters(l.unitCost) == null) e[`cost-${i}`] = t("invalidAmount");
+      const sub = !l.isAvailable ? subs[l.orderItemId] : undefined;
+      if (sub) {
+        const p = parseEgpToPiasters(sub.unitPrice);
+        if (!p || p <= 0) e[`sub-price-${i}`] = t("priceRequired");
+        if (sub.unitCost && parseEgpToPiasters(sub.unitCost) == null) e[`sub-cost-${i}`] = t("invalidAmount");
+      }
     });
     if (parseEgpToPiasters(fee) == null) e.fee = t("invalidAmount");
     const h = Number(hours);
@@ -109,7 +231,22 @@ export function QuoteEditor({
         unitPrice: l.isAvailable ? parseEgpToPiasters(l.unitPrice) : null,
         providerId: l.providerId || null,
         unitCost: l.unitCost ? parseEgpToPiasters(l.unitCost) : null,
-      })),
+      })).concat(
+        lines
+          .filter((l) => !l.isAvailable && subs[l.orderItemId])
+          .map((l) => {
+            const sub = subs[l.orderItemId];
+            return {
+              orderItemId: l.orderItemId,
+              isAvailable: true,
+              unitPrice: parseEgpToPiasters(sub.unitPrice),
+              providerId: sub.providerId || null,
+              unitCost: sub.unitCost ? parseEgpToPiasters(sub.unitCost) : null,
+              substituteProductId: sub.product.id,
+              quantity: sub.quantity,
+            };
+          }),
+      ),
       deliveryFee: parseEgpToPiasters(fee) ?? 0,
       expiresInHours: Number(hours),
       customerNote: note.trim() || null,
@@ -185,6 +322,54 @@ export function QuoteEditor({
                   {t("aboveRange")}
                 </p>
               )}
+
+              {!l.isAvailable && (subs[item.id] ? (
+                <div className="mt-3 rounded-[10px] border border-primary/30 bg-primary-tint/50 p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-primary">{t("alternative")}</p>
+                      <p className="font-semibold text-ink">
+                        {locale === "ar" ? subs[item.id].product.nameAr : subs[item.id].product.nameEn} <span className="text-muted">× {subs[item.id].quantity}</span>
+                      </p>
+                      <p className="mt-0.5 text-[13px] text-muted">
+                        {t("estimate")}: {formatPriceRange(subs[item.id].product.priceMin, subs[item.id].product.priceMax, locale)} {t("each")}
+                      </p>
+                    </div>
+                    <Button variant="ghost" size="sm" onClick={() => setSub(item.id, null)} aria-label={`${t("removeAlternative")} — ${item.nameEn}`}>
+                      <X className="h-4 w-4" aria-hidden="true" />
+                      <span className="max-sm:sr-only">{t("removeAlternative")}</span>
+                    </Button>
+                  </div>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    <label className="block">
+                      <span className="mb-1 block text-[13px] font-semibold text-ink">{t("unitPrice")}</span>
+                      <input inputMode="decimal" className={field} value={subs[item.id].unitPrice} onChange={(e) => setSub(item.id, { unitPrice: e.target.value })} aria-invalid={!!errors[`sub-price-${i}`]} aria-label={`${t("unitPrice")} — ${t("alternative")} — ${item.nameEn}`} />
+                      {errors[`sub-price-${i}`] && <span className="mt-1 block text-[13px] font-medium text-danger-fg">{errors[`sub-price-${i}`]}</span>}
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[13px] font-semibold text-ink">{t("provider")}</span>
+                      <select className={cn(inputClasses, "h-11")} value={subs[item.id].providerId} onChange={(e) => setSub(item.id, { providerId: e.target.value })}>
+                        <option value="">{t("noProvider")}</option>
+                        {providers.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="mb-1 block text-[13px] font-semibold text-ink">{t("unitCost")}</span>
+                      <input inputMode="decimal" className={field} value={subs[item.id].unitCost} onChange={(e) => setSub(item.id, { unitCost: e.target.value })} aria-invalid={!!errors[`sub-cost-${i}`]} />
+                      {errors[`sub-cost-${i}`] && <span className="mt-1 block text-[13px] font-medium text-danger-fg">{errors[`sub-cost-${i}`]}</span>}
+                    </label>
+                  </div>
+                </div>
+              ) : (
+                <SubstitutePicker
+                  itemName={item.nameEn}
+                  onPick={(p) => setSub(item.id, { product: p, quantity: item.quantity, unitPrice: "", providerId: "", unitCost: "" })}
+                />
+              ))}
 
               {src && (src.providers.length > 0 || src.history.length > 0) && (
                 <details className="mt-3 text-[13px]">

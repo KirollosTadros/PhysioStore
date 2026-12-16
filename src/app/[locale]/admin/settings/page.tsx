@@ -4,6 +4,7 @@ import { AdminBody, AdminPageHeader, Forbidden } from "@/components/admin/admin-
 import { SettingsForm } from "@/components/admin/settings-form";
 import { requireAdminPage } from "@/lib/server/admin-page";
 import { getSettings } from "@/lib/server/admin-ops";
+import { publicEnv } from "@/lib/env";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/settings">): Promise<Metadata> {
   const { locale } = await params;
@@ -20,7 +21,7 @@ export default async function AdminSettingsPage({ params }: PageProps<"/[locale]
     <>
       <AdminPageHeader title={ta("settings.title")} />
       <AdminBody>
-        <SettingsForm initial={await getSettings(ctx)} />
+        <SettingsForm initial={await getSettings(ctx)} whatsappNumber={publicEnv.whatsappNumber} />
       </AdminBody>
     </>
   );

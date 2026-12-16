@@ -682,7 +682,12 @@
       "noneAvailable": "At least one item must be available. Otherwise mark the order as not available.",
       "statusChanged": "The order changed meanwhile. Check it and try again.",
       "forbidden": "You are not allowed to do this.",
-      "sendFailed": "The quote was not sent. Try again."
+      "sendFailed": "The quote was not sent. Try again.",
+      "offerAlternative": "Offer an alternative",
+      "searchAlternative": "Search products",
+      "noAlternatives": "No published products match.",
+      "alternative": "Alternative",
+      "removeAlternative": "Remove"
     },
     "orderActions": {
       "noActions": "No further actions for this status.",
@@ -772,16 +777,14 @@
       "title": "Settings",
       "quoteHours": "Quote valid for (hours)",
       "quoteHoursHint": "Default for new quotes. Between 1 and 336.",
-      "responseHours": "Promised response time (hours)",
-      "responseHoursHint": "Shown to customers.",
       "staffEmail": "Staff email for new requests",
-      "whatsapp": "WhatsApp number",
-      "whatsappHint": "International format without +, e.g. 201001234567.",
-      "mfa": "Require two-factor sign-in for staff",
-      "mfaHint": "Strongly recommended. Turning it off is recorded in the audit log.",
       "save": "Save settings",
       "saved": "Settings saved.",
-      "invalid": "Check the highlighted fields."
+      "invalid": "Check the highlighted fields.",
+      "fixedTitle": "Set outside this page",
+      "whatsappFixed": "WhatsApp number (NEXT_PUBLIC_WHATSAPP_NUMBER):",
+      "mfaFixed": "Two-factor sign-in is always required for staff and admins.",
+      "responseFixed": "Customers are told we reply within 24 hours. Change the site text to change this."
     },
     "audit": {
       "title": "Audit log",

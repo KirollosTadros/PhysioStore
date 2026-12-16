@@ -32,10 +32,15 @@ test("staff quote → customer accepts → preparing → shipped → delivered �
   await signInAdmin(admin, `/en/admin/orders/${orderId}`);
   await admin.goto(`/en/admin/orders/${orderId}`);
   await expect(admin.getByRole("heading", { name: "Send a quote" })).toBeVisible();
-  const prices = admin.getByLabel(/^Unit price \(EGP\) — /);
-  await expect(prices).toHaveCount(2);
-  await prices.nth(0).fill("420");
-  await prices.nth(1).fill("1150");
+  await expect(admin.getByLabel(/^Unit price \(EGP\) — /)).toHaveCount(2);
+  await admin.getByLabel("Unit price (EGP) — Ortholine Wrist Splint").fill("420");
+  // QUO-3: the balance board is out; offer a knee brace instead.
+  const board = admin.locator("ol > li", { hasText: "Balance Board" });
+  await board.getByLabel("Available", { exact: true }).uncheck();
+  await board.getByRole("button", { name: "Offer an alternative" }).click();
+  await board.getByLabel(/^Search products — /).fill("knee");
+  await board.getByRole("button", { name: /Hinged Knee Brace/ }).click();
+  await admin.getByLabel(/^Unit price \(EGP\) — Alternative — /).fill("1150");
   await admin.getByRole("button", { name: "Send quote" }).click();
   const dialog = admin.getByRole("dialog");
   await expect(dialog).toContainText("EGP 1,");
@@ -52,6 +57,7 @@ test("staff quote → customer accepts → preparing → shipped → delivered �
   await cust.getByRole("button", { name: "تسجيل الدخول", exact: true }).click();
   await cust.waitForURL(new RegExp(`/ar/account/orders/${orderId}`));
   await expect(cust.getByText("السعر جاهز").first()).toBeVisible();
+  await expect(cust.getByText("بديل مقترح").first()).toBeVisible();
   // No provider or cost anywhere on the customer's page.
   // The page ships every translation label (including admin ones like "provider"),
   // so check for private values, not for words.

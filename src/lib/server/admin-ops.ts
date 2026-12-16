@@ -166,42 +166,33 @@ export async function setUserRole(ctx: AuthContext, userId: string, role: Role) 
 
 /* -------------------------------------------------------------- settings */
 
+// Only settings the system actually reads are editable here. The WhatsApp
+// number is NEXT_PUBLIC_WHATSAPP_NUMBER (requirements), staff two-factor is
+// always required, and the 24-hour reply promise is fixed copy (see DECISIONS).
 export interface StoreSettings {
   quoteDefaultHours: number;
-  responseTimeHours: number;
   staffEmail: string;
-  whatsappNumber: string;
-  staffMfaRequired: boolean;
 }
 
 const SETTING_KEYS: Record<keyof StoreSettings, string> = {
   quoteDefaultHours: "quote_default_hours",
-  responseTimeHours: "response_time_hours",
   staffEmail: "staff_email",
-  whatsappNumber: "whatsapp_number",
-  staffMfaRequired: "staff_mfa_required",
 };
 
 export async function getSettings(ctx: AuthContext): Promise<StoreSettings> {
-  const { data, error } = await ctx.supabase.from("settings").select("key, value");
+  const { data, error } = await ctx.supabase.from("settings").select("key, value").in("key", Object.values(SETTING_KEYS));
   if (error) throw fromDbError(error);
   const map = new Map((data ?? []).map((r) => [r.key as string, r.value]));
   return {
     quoteDefaultHours: Number(map.get("quote_default_hours") ?? 48),
-    responseTimeHours: Number(map.get("response_time_hours") ?? 24),
     staffEmail: String(map.get("staff_email") ?? ""),
-    whatsappNumber: String(map.get("whatsapp_number") ?? ""),
-    staffMfaRequired: map.get("staff_mfa_required") !== false,
   };
 }
 
 export const settingsSchema = z
   .object({
     quoteDefaultHours: z.number().int().min(1).max(336).optional(),
-    responseTimeHours: z.number().int().min(1).max(336).optional(),
     staffEmail: z.string().trim().email().max(200).optional(),
-    whatsappNumber: z.string().trim().regex(/^20\d{9,11}$/, "whatsapp").optional(),
-    staffMfaRequired: z.boolean().optional(),
   })
   .strict();
 

@@ -62,6 +62,21 @@ const pages = [
   { name: "admin-categories", path: "/admin/categories", auth: "admin" },
   { name: "admin-brands", path: "/admin/brands", auth: "admin" },
   {
+    // Quote editor with the first item marked unavailable and an alternative picked.
+    name: "admin-order-substitute",
+    path: "/admin/orders/{requestedOrder}",
+    auth: "admin",
+    widths: [360, 1440],
+    action: async (page) => {
+      const item = page.locator("ol > li").first();
+      await item.locator('input[type="checkbox"]').first().uncheck();
+      await item.getByRole("button", { name: /Offer an alternative|اقترح بديلًا/ }).click();
+      await item.locator('input[type="search"]').fill("knee");
+      await item.getByRole("button", { name: /Knee|ركب/ }).first().click();
+      await page.waitForTimeout(200);
+    },
+  },
+  {
     name: "admin-category-dialog",
     path: "/admin/categories",
     auth: "admin",

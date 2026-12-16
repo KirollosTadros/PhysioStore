@@ -21,6 +21,7 @@ import * as settingsRoute from "@/app/api/v1/admin/settings/route";
 import * as auditRoute from "@/app/api/v1/admin/audit-log/route";
 import * as customerOrderRoute from "@/app/api/v1/orders/[id]/route";
 import * as acceptRoute from "@/app/api/v1/quotes/[id]/accept/route";
+import * as substitutesRoute from "@/app/api/v1/admin/substitutes/route";
 
 const BASE = "http://localhost:3000/api/v1";
 const req = (path: string, token?: string, method = "GET", json?: unknown) => {
@@ -184,6 +185,44 @@ describe("full order path through the staff API (M5 done-when)", () => {
     expect((await sql("select 1 from quotes where order_id = $1", [orderId])).length).toBe(0);
   });
 
+  it("QUO-3: an unavailable item can be replaced by a published alternative; the customer sees it without costs", async () => {
+    const orderId = await newOrder();
+    const items = await orderItems(orderId);
+    const found = (await body(await substitutesRoute.GET(req("/admin/substitutes?q=knee", staff.token), none))).data as { id: string; nameEn: string }[];
+    expect(found.length).toBeGreaterThan(0);
+    const alt = found[0];
+    expect((await substitutesRoute.GET(req("/admin/substitutes?q=knee", customer.token), none)).status).toBe(403);
+
+    const [draft] = await sql<{ id: string }>("insert into products (slug, name_ar, name_en, status) values ('draft-sub-' || floor(random()*1e9)::text, 'مسودة', 'Draft', 'draft') returning id");
+    const send = (subId: string) =>
+      quoteRoute.POST(
+        req(`/admin/orders/${orderId}/quote`, staff.token, "POST", {
+          deliveryFee: 5000,
+          expiresInHours: 24,
+          items: [
+            { orderItemId: items[0].id, isAvailable: true, unitPrice: 40000 },
+            { orderItemId: items[1].id, isAvailable: false },
+            { orderItemId: items[1].id, isAvailable: true, unitPrice: 90000, substituteProductId: subId, quantity: 2, providerId, unitCost: 70000 },
+          ],
+        }),
+        p(orderId),
+      );
+    expect((await send(draft.id)).status).toBe(400); // drafts cannot be offered
+    await sql("delete from products where id = $1", [draft.id]);
+
+    const sent = await send(alt.id);
+    expect(sent.status).toBe(201);
+    const [q] = await sql<{ id: string; subtotal: number; total: number }>("select id, subtotal, total from quotes where order_id = $1 and status = 'active'", [orderId]);
+    expect(q.subtotal).toBe(40000 * items[0].quantity + 90000 * 2);
+    expect(q.total).toBe(q.subtotal + 5000);
+
+    const seen = await body(await customerOrderRoute.GET(req(`/orders/${orderId}`, customer.token), p(orderId)));
+    const text = JSON.stringify(seen.data);
+    expect(text).toContain(alt.nameEn);
+    expect(text).not.toMatch(/unitCost|unit_cost|providerId|provider_id|Delta Ortho|70000/);
+    expect((await acceptRoute.POST(req(`/quotes/${q.id}/accept`, customer.token, "POST"), p(q.id))).status).toBe(200);
+  });
+
   it("requote replaces the active version; staff cancel only before a quote, admins after acceptance", async () => {
     const orderId = await newOrder();
     const v1 = (await body(await quote(orderId))).data;
@@ -250,7 +289,10 @@ describe("admin-only screens (permission matrix)", () => {
     expect((await governorateRoute.PATCH(req(`/admin/governorates/${gov.id}`, admin.token, "PATCH", { deliveryFee: -1 }), p(gov.id))).status).toBe(400);
     await sql("update governorates set delivery_fee = $2 where id = $1", [gov.id, gov.delivery_fee]);
 
-    expect((await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { whatsappNumber: "12345" }), none)).status).toBe(400);
+    // Fixed outside the database: WhatsApp is env, two-factor is always on.
+    expect((await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { whatsappNumber: "201001234567" }), none)).status).toBe(400);
+    expect((await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { staffMfaRequired: false }), none)).status).toBe(400);
+    expect((await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { staffEmail: "not-an-email" }), none)).status).toBe(400);
     expect((await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { quoteDefaultHours: 500 }), none)).status).toBe(400);
     const ok = await settingsRoute.PATCH(req("/admin/settings", admin.token, "PATCH", { quoteDefaultHours: 36 }), none);
     expect(ok.status).toBe(200);

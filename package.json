@@ -16,7 +16,8 @@
     "demo:seed": "node scripts/demo-seed.mjs",
     "images:samples": "node scripts/generate-sample-images.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "jobs:emails": "node scripts/run-email-job.mjs"
+    "jobs:emails": "node scripts/run-email-job.mjs",
+    "demo:code": "node scripts/totp-code.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.20",
