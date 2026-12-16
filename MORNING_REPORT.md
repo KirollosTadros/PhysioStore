@@ -63,6 +63,7 @@ All 14 acceptance tests in section 13 are referenced by at least one test; the e
 
 - Quote expiry 48 hours: confirmed (D10).
 - Arabic pages use Arabic digits (D9): done, including emails, inputs and search.
+- The brand is "PhysioStore" on Arabic pages too (D38).
 
 ## Decisions to review
 

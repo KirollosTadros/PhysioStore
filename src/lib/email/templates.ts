@@ -101,7 +101,7 @@ function copyFor(type: EmailType, lang: Lang, d: EmailData, site: string): Copy 
         : { subject: `Your order ${n} is on the way`, heading: "Your order is on the way", body: [hi, "Your order is out for delivery. Please have the amount ready to pay on delivery."], cta: "View order", link: orderLink, showTotal: true };
     case "order_delivered":
       return ar
-        ? { subject: `تم توصيل طلبك ${n}`, heading: "تم التوصيل", body: [hi, "تم توصيل طلبك. شكرًا لثقتك في فيزيو ستور.", "إذا احتجت أي مساعدة في استخدام الجهاز أو الضمان، راسلنا على واتساب."], cta: "عرض الطلب", link: orderLink }
+        ? { subject: `تم توصيل طلبك ${n}`, heading: "تم التوصيل", body: [hi, "تم توصيل طلبك. شكرًا لثقتك في PhysioStore.", "إذا احتجت أي مساعدة في استخدام الجهاز أو الضمان، راسلنا على واتساب."], cta: "عرض الطلب", link: orderLink }
         : { subject: `Your order ${n} was delivered`, heading: "Delivered", body: [hi, "Your order was delivered. Thank you for choosing PhysioStore.", "If you need help with the device or its warranty, message us on WhatsApp."], cta: "View order", link: orderLink };
     case "quote_sent":
       return ar
@@ -143,7 +143,7 @@ export function renderEmail(type: EmailType, language: Lang, data: EmailData, si
   const qty = (n: number) => formatNumber(n, lang);
   const dir = lang === "ar" ? "rtl" : "ltr";
   const align = lang === "ar" ? "right" : "left";
-  const brand = lang === "ar" ? "فيزيو ستور" : "PhysioStore";
+  const brand = "PhysioStore";
   const items = c.showItems ? data.items ?? [] : [];
   const estimateLabel = lang === "ar" ? "السعر التقديري (بدون التوصيل)" : "Estimated total (excluding delivery)";
   const totalLabel = lang === "ar" ? "الإجمالي" : "Total";
@@ -170,7 +170,7 @@ ${estimate ? `<p style="margin:8px 0;font-size:15px;color:#56627a">${estimateLab
 ${total ? `<p style="margin:8px 0;font-size:16px;color:#56627a">${totalLabel}: <strong style="color:#0f1c2e">${esc(total)}</strong></p>` : ""}
 ${c.link ? `<p style="margin:20px 0 4px"><a href="${esc(c.link)}" style="display:inline-block;background:#1d4e89;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:8px">${esc(c.cta ?? "")}</a></p>` : ""}
 </td></tr>
-<tr><td style="padding:16px 24px;background:#f4f6f9;font-size:13px;color:#56627a;text-align:${align}">${lang === "ar" ? "وصلتك هذه الرسالة لأن لديك طلبًا في فيزيو ستور." : "You received this email because you have an order with PhysioStore."}</td></tr>
+<tr><td style="padding:16px 24px;background:#f4f6f9;font-size:13px;color:#56627a;text-align:${align}">${lang === "ar" ? "وصلتك هذه الرسالة لأن لديك طلبًا في PhysioStore." : "You received this email because you have an order with PhysioStore."}</td></tr>
 </table></td></tr></table></body></html>`;
 
   const text = [
