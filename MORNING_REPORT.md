@@ -29,7 +29,7 @@ Everything below runs locally and is covered by the tests listed in the next sec
 ## What doesn't work, or isn't done
 
 - **No cloud deployment or preview** (B1). No Supabase or Vercel token was available, so everything runs on local Supabase.
-- **CI is not running on GitHub** (B3). The GitHub token can't push workflow files; the workflow is ready at `ci/github-actions-ci.yml`.
+- **CI now runs on GitHub** (B3 solved 16 Dec): lint, typecheck, unit/API tests, build and the end-to-end tests on every push.
 - **Google sign-in is untested** (D28): there are no OAuth keys locally. Acceptance test 1 was run with email sign-in instead.
 - **Real email sending is untested.** The Resend path exists, but only the local Mailpit inbox was used. Sending is limited to test addresses unless `EMAIL_TEST_ONLY=false`.
 - **No production scheduler** (D25). The email and quote-expiry jobs run with `npm run jobs:emails [-- --watch]`. In production, a cron must call `/api/v1/internal/jobs/emails` and `/quotes`.
@@ -79,7 +79,7 @@ All 37 are in `DECISIONS.md`. These most need your eye:
 See `BLOCKERS.md`.
 - **B1**: no Supabase or hosting tokens, so no cloud project and no preview.
 - **B2**: the disk is almost full (about 0.5 GB free). It filled up once and crashed the local database (it recovered by itself). The dev server's cache in `.next/dev` grows to about 800 MB; delete it while the dev server is stopped. `docker image prune` and `npm cache clean --force` will free space.
-- **B3**: the `gh` token lacks the `workflow` scope. Run `gh auth refresh -s workflow`, then move the CI file into `.github/workflows/`.
+- **B3**: solved. CI runs from `.github/workflows/ci.yml`.
 
 **Local note.** This machine's network adds a DNS search domain that never answers. That made the local Supabase gateway wait 4 s on many requests, so tests were slow and flaky. `scripts/fix-local-dns.sh` fixes it inside the local container (and keeps the auth email templates served). Run it again after `npx supabase start` (D37). It does not affect hosted Supabase.
 
