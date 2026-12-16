@@ -495,6 +495,53 @@
       "previewTitle": "Preview",
       "previewNote": "This is how customers will see the product page. Nothing is published yet.",
       "closePreview": "Close preview"
+    },
+    "categories": {
+      "title": "Categories",
+      "add": "Add category",
+      "addSub": "Add subcategory",
+      "edit": "Edit",
+      "editTitle": "Edit category",
+      "newTitle": "New category",
+      "nameAr": "Name in Arabic",
+      "nameEn": "Name in English",
+      "slug": "Web address",
+      "slugHint": "Leave empty to create it from the English name.",
+      "parent": "Parent category",
+      "noParent": "None (top level)",
+      "descriptionAr": "Description in Arabic",
+      "descriptionEn": "Description in English",
+      "sortOrder": "Order",
+      "sortHint": "Lower numbers appear first.",
+      "isActive": "Visible in the store",
+      "hidden": "Hidden",
+      "products": "{count, plural, =0 {No products} one {# product} other {# products}}",
+      "empty": "No categories yet.",
+      "saved": "Category saved.",
+      "intro": "Two levels: main categories and their subcategories. Hide a category instead of deleting it."
+    },
+    "brands": {
+      "title": "Brands",
+      "add": "Add brand",
+      "edit": "Edit",
+      "editTitle": "Edit brand",
+      "newTitle": "New brand",
+      "name": "Name",
+      "slug": "Web address",
+      "slugHint": "Leave empty to create it from the name.",
+      "products": "{count, plural, =0 {No products} one {# product} other {# products}}",
+      "empty": "No brands yet.",
+      "saved": "Brand saved."
+    },
+    "form": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "required": "Required.",
+      "slugTaken": "Another item already uses this address.",
+      "slugInvalid": "Use lowercase letters, numbers and dashes.",
+      "twoLevels": "Only two levels are allowed. Choose a main category, or move its subcategories first.",
+      "generic": "Could not save. Try again."
     }
   }
 }

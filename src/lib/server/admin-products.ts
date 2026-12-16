@@ -234,6 +234,24 @@ export const productInputSchema = z
 
 export type ProductInput = z.infer<typeof productInputSchema>;
 
+/**
+ * PATCH semantics: keys the client sent replace the stored values; everything else is kept.
+ * (admin_save_product writes a whole product, so the merge happens here.)
+ */
+export function mergeProductPatch(existing: AdminProduct, body: unknown): unknown {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return body;
+  const current = {
+    nameAr: existing.nameAr, nameEn: existing.nameEn, shortAr: existing.shortAr, shortEn: existing.shortEn,
+    descriptionAr: existing.descriptionAr, descriptionEn: existing.descriptionEn, slug: existing.slug,
+    sku: existing.sku, modelNumber: existing.modelNumber, brandId: existing.brandId,
+    priceMin: existing.priceMin, priceMax: existing.priceMax, warrantyMonths: existing.warrantyMonths,
+    availability: existing.availability, isFeatured: existing.isFeatured, specs: existing.specs,
+    categoryIds: existing.categoryIds, bodyPartIds: existing.bodyPartIds, images: existing.images,
+    providers: existing.providers.map((p) => ({ providerId: p.providerId, lastCost: p.lastCost, isPreferred: p.isPreferred })),
+  };
+  return { ...current, ...(body as Record<string, unknown>) };
+}
+
 /** Column names from PRODUCT_INCOMPLETE / VALIDATION_ERROR details → editor field names. */
 const FIELD_OF: Record<string, string> = {
   name_ar: "nameAr", name_en: "nameEn", short_ar: "shortAr", short_en: "shortEn",

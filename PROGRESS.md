@@ -11,8 +11,9 @@ Branch: `overnight-build`. Local stack: `supabase start` (images already pulled)
 - Customer API: orders, cancel, requote, accept/decline quotes. Public catalogue API.
 - [x] **M2 done**: Vitest suites (unit, DB/RLS, API with Bearer tokens) = 101 passing; `/me`, `/me/addresses`, account deletion; lint, typecheck, build clean; CI workflow at `ci/github-actions-ci.yml` (B3); private GitHub repo `KirollosTadros/physio-store`.
 
+- [x] **M3 done**: listing/category/search pages with filters (screenshots `m3-r1..r5`); admin shell; products list; product editor with uploads, preview, publish checks; categories and brands admin (screenshots `m3-admin-r1..r5`); Playwright e2e `tests/e2e/admin-product.spec.ts` proves "admin adds and publishes; found in both languages". 125 Vitest tests + 1 e2e passing.
+
 ## Next
-- M3: listing/category/search pages, admin products (add/edit/duplicate/archive/images/preview), categories/brands admin.
 - M4: cart, checkout, complete profile, addresses, order pages, emails (outbox + sender job).
 - M5: admin dashboard, waiting list, quote editor, providers, statuses, notes, payments, audit log, users/roles.
 

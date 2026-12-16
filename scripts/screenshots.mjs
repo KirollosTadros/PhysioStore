@@ -48,6 +48,19 @@ const pages = [
   { name: "admin-products", path: "/admin/products", auth: "admin" },
   { name: "admin-product-new", path: "/admin/products/new", auth: "admin" },
   { name: "admin-product-edit", path: "/admin/products/{editProduct}", auth: "admin" },
+  { name: "admin-categories", path: "/admin/categories", auth: "admin" },
+  { name: "admin-brands", path: "/admin/brands", auth: "admin" },
+  {
+    name: "admin-category-dialog",
+    path: "/admin/categories",
+    auth: "admin",
+    widths: [360, 1440],
+    viewportOnly: true,
+    action: async (page) => {
+      await page.getByRole("button", { name: /Edit|تعديل/ }).first().click();
+      await page.waitForTimeout(200);
+    },
+  },
 ];
 
 const outDir = join(process.cwd(), "screenshots", round);
