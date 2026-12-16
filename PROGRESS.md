@@ -15,8 +15,10 @@ Branch: `overnight-build`. Local stack: `supabase start` (images already pulled)
 
 - [x] **M4 done**: cart, complete profile (ACC-2), checkout with idempotent "Request order", orders list, address book, settings with account deletion; bilingual order emails via the outbox + `npm run jobs:emails` (Mailpit locally, Resend with a test-address guard); bilingual Supabase auth emails. E2E: Arabic 360 px journey registration → verify → profile → request (acceptance 13), guest cart kept after sign-in (acceptance 1); email retry (acceptance 10). Screenshots `m4-r1..r3`.
 
+- [x] **M5 done**: admin dashboard (ADM-1), waiting list oldest first with >24 h highlight (ADM-2), order page with customer and provider contacts, history, internal notes and payments (ADM-3), quote editor with previous prices and provider costs (ADM-4), substitutes (QUO-3), versions (QUO-6), fulfilment statuses with every invalid change rejected, cash payments, providers, delivery fees, users and roles, settings, audit log (ADM-5). Tests: `tests/api/staff-orders-api.test.ts` (11) and e2e `tests/e2e/staff-quote-flow.spec.ts`. Screenshots `m5-r1..r4`.
+
 ## Next
-- M5: admin dashboard, waiting list, quote editor, providers, statuses, notes, payments, audit log, users/roles.
+- Stop here. M6 (launch) and Paymob are out of scope for this run. See MORNING_REPORT.md.
 
 ## How to check state
 - `npm run typecheck && npm run lint && npm test && npm run build`
