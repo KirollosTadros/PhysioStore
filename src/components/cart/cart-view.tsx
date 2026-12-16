@@ -160,7 +160,7 @@ function CartRow({ r, locale }: { r: ResolvedLine; locale: Locale }) {
   const unavailable = p.availability === "unavailable";
   return (
     <li className={cn("grid grid-cols-[84px_1fr] gap-x-4 gap-y-3 p-4 sm:grid-cols-[104px_1fr_auto]", unavailable && "bg-warning-bg/30")}>
-      <Link href={`/products/${p.slug}`} className="relative block aspect-square overflow-hidden rounded-[12px] border border-border bg-[#F3F8F7]" tabIndex={-1} aria-hidden="true">
+      <Link href={`/products/${p.slug}`} className="relative block aspect-square overflow-hidden rounded-[12px] border border-border bg-[#F3F6FA]" tabIndex={-1} aria-hidden="true">
         <Image src={imageUrl(p.image?.path)} alt="" fill sizes="104px" className="object-cover" unoptimized={p.image?.path?.endsWith(".svg")} />
       </Link>
       <div className="min-w-0">

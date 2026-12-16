@@ -282,7 +282,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
 
 function Thumb({ path }: { path: string | null }) {
   return (
-    <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-[8px] border border-border bg-[#F3F8F7] md:h-[72px] md:w-[72px]">
+    <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-[8px] border border-border bg-[#F3F6FA] md:h-[72px] md:w-[72px]">
       <Image src={imageUrl(path)} alt="" fill sizes="72px" className="object-cover" unoptimized />
     </span>
   );

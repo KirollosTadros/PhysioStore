@@ -79,7 +79,7 @@ export function ProductPreview({ data }: { data: () => PreviewData }) {
         {d && (
           <div className="flex-1 overflow-y-auto">
             <article dir={ar ? "rtl" : "ltr"} lang={lang} className={cn("mx-auto grid max-w-[1000px] gap-8 p-5 md:grid-cols-2 md:p-8", ar && "leading-[1.7]")}>
-              <div className="plinth relative aspect-square overflow-hidden rounded-[18px] border border-border bg-[#F3F8F7]">
+              <div className="plinth relative aspect-square overflow-hidden rounded-[18px] border border-border bg-[#F3F6FA]">
                 {img ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={img.src} alt={(ar ? img.altAr : img.altEn) || name} className="h-full w-full object-cover" />

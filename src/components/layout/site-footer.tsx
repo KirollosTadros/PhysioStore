@@ -12,7 +12,7 @@ export async function SiteFooter() {
   const categories = await getCategoryTree();
   const linkCls = "inline-flex min-h-10 items-center text-white/80 transition-colors hover:text-white";
   return (
-    <footer className="mt-auto bg-primary-dark text-white">
+    <footer className="mt-auto bg-primary-deep text-white">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo name="PhysioStore" inverted />

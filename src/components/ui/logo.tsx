@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true" className={cn("shrink-0", className)}>
-      <rect width="40" height="40" rx="11" fill="#0F766E" />
-      <path d="M11 28.5c2.2-8.6 7.6-14.3 17.5-17" stroke="#DDF1EE" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+      <rect width="40" height="40" rx="11" fill="#1D4E89" />
+      <path d="M11 28.5c2.2-8.6 7.6-14.3 17.5-17" stroke="#E5EDF7" strokeWidth="3.2" strokeLinecap="round" fill="none" />
       <circle cx="12" cy="28" r="4.2" fill="#ffffff" />
-      <circle cx="28.4" cy="11.6" r="3.2" fill="#F4A340" />
+      <circle cx="28.4" cy="11.6" r="3.2" fill="#C9973F" />
     </svg>
   );
 }

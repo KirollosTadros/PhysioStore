@@ -2,28 +2,28 @@
 
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FBFDFD"/><stop offset="1" stop-color="#EEF4F3"/>
+    <stop offset="0" stop-color="#FBFCFE"/><stop offset="1" stop-color="#EEF2F7"/>
   </linearGradient>
   <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#12302E" stop-opacity="0.22"/><stop offset="1" stop-color="#12302E" stop-opacity="0"/>
+    <stop offset="0" stop-color="#0F1C2E" stop-opacity="0.22"/><stop offset="1" stop-color="#0F1C2E" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5E4"/>
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3EC"/>
   </linearGradient>
   <linearGradient id="shellSide" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#C9D5D3"/><stop offset="1" stop-color="#E6EDEC"/>
+    <stop offset="0" stop-color="#C9D2DE"/><stop offset="1" stop-color="#E6EBF2"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#16403C"/><stop offset="1" stop-color="#0B2725"/>
+    <stop offset="0" stop-color="#173A66"/><stop offset="1" stop-color="#0C2340"/>
   </linearGradient>
   <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#14968B"/><stop offset="1" stop-color="#0F766E"/>
+    <stop offset="0" stop-color="#2F6DB5"/><stop offset="1" stop-color="#1D4E89"/>
   </linearGradient>
   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#B9C4C3"/><stop offset="0.45" stop-color="#F4F7F7"/><stop offset="1" stop-color="#A9B5B4"/>
+    <stop offset="0" stop-color="#B9C2CE"/><stop offset="0.45" stop-color="#F4F6F9"/><stop offset="1" stop-color="#A9B3C0"/>
   </linearGradient>
   <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3B4A49"/><stop offset="1" stop-color="#1F2B2A"/>
+    <stop offset="0" stop-color="#3B4554"/><stop offset="1" stop-color="#1F2733"/>
   </linearGradient>
   <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#D9D5CB"/>
@@ -36,13 +36,13 @@
 <rect width="800" height="800" fill="url(#bg)"/>
 <ellipse cx="400" cy="640" rx="260" ry="34" fill="url(#floor)"/>
 
-  <rect x="200" y="300" width="400" height="300" rx="20" fill="url(#steel)" stroke="#A3AFAE" stroke-width="3"/>
-  <rect x="190" y="270" width="420" height="44" rx="12" fill="url(#steel)" stroke="#A3AFAE" stroke-width="3"/>
-  <rect x="350" y="250" width="100" height="24" rx="12" fill="#8C9998"/>
+  <rect x="200" y="300" width="400" height="300" rx="20" fill="url(#steel)" stroke="#A3ADBA" stroke-width="3"/>
+  <rect x="190" y="270" width="420" height="44" rx="12" fill="url(#steel)" stroke="#A3ADBA" stroke-width="3"/>
+  <rect x="350" y="250" width="100" height="24" rx="12" fill="#8C96A4"/>
   <rect x="230" y="360" width="150" height="80" rx="12" fill="url(#screen)"/>
-  <text x="250" y="414" font-family="IBM Plex Sans, sans-serif" font-size="34" font-weight="600" fill="#F4A340">72°</text>
-  <circle cx="470" cy="400" r="22" fill="#F2F6F6" stroke="#A3AFAE" stroke-width="3"/>
-  <circle cx="540" cy="400" r="22" fill="#F2F6F6" stroke="#A3AFAE" stroke-width="3"/>
-  <rect x="200" y="600" width="400" height="18" rx="6" fill="#8C9998"/>
-  <rect x="215" y="616" width="40" height="20" rx="4" fill="#5F6B6A"/><rect x="545" y="616" width="40" height="20" rx="4" fill="#5F6B6A"/>
+  <text x="250" y="414" font-family="IBM Plex Sans, sans-serif" font-size="34" font-weight="600" fill="#C9973F">72°</text>
+  <circle cx="470" cy="400" r="22" fill="#F2F5F9" stroke="#A3ADBA" stroke-width="3"/>
+  <circle cx="540" cy="400" r="22" fill="#F2F5F9" stroke="#A3ADBA" stroke-width="3"/>
+  <rect x="200" y="600" width="400" height="18" rx="6" fill="#8C96A4"/>
+  <rect x="215" y="616" width="40" height="20" rx="4" fill="#5F6877"/><rect x="545" y="616" width="40" height="20" rx="4" fill="#5F6877"/>
 </svg>

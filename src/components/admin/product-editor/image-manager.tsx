@@ -138,7 +138,7 @@ export function ImageManager({
               setDragFrom(null);
             }}
             className={cn(
-              "group relative aspect-square overflow-hidden rounded-[12px] border bg-[#F3F8F7]",
+              "group relative aspect-square overflow-hidden rounded-[12px] border bg-[#F3F6FA]",
               selected === img.key ? "border-primary ring-2 ring-primary/30" : "border-border",
               i === 0 && "col-span-2 sm:row-span-2",
               dragFrom === i && "opacity-50",

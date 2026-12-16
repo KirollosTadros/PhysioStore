@@ -2,28 +2,28 @@
 
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FBFDFD"/><stop offset="1" stop-color="#EEF4F3"/>
+    <stop offset="0" stop-color="#FBFCFE"/><stop offset="1" stop-color="#EEF2F7"/>
   </linearGradient>
   <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#12302E" stop-opacity="0.22"/><stop offset="1" stop-color="#12302E" stop-opacity="0"/>
+    <stop offset="0" stop-color="#0F1C2E" stop-opacity="0.22"/><stop offset="1" stop-color="#0F1C2E" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5E4"/>
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3EC"/>
   </linearGradient>
   <linearGradient id="shellSide" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#C9D5D3"/><stop offset="1" stop-color="#E6EDEC"/>
+    <stop offset="0" stop-color="#C9D2DE"/><stop offset="1" stop-color="#E6EBF2"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#16403C"/><stop offset="1" stop-color="#0B2725"/>
+    <stop offset="0" stop-color="#173A66"/><stop offset="1" stop-color="#0C2340"/>
   </linearGradient>
   <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#14968B"/><stop offset="1" stop-color="#0F766E"/>
+    <stop offset="0" stop-color="#2F6DB5"/><stop offset="1" stop-color="#1D4E89"/>
   </linearGradient>
   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#B9C4C3"/><stop offset="0.45" stop-color="#F4F7F7"/><stop offset="1" stop-color="#A9B5B4"/>
+    <stop offset="0" stop-color="#B9C2CE"/><stop offset="0.45" stop-color="#F4F6F9"/><stop offset="1" stop-color="#A9B3C0"/>
   </linearGradient>
   <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3B4A49"/><stop offset="1" stop-color="#1F2B2A"/>
+    <stop offset="0" stop-color="#3B4554"/><stop offset="1" stop-color="#1F2733"/>
   </linearGradient>
   <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#D9D5CB"/>
@@ -36,18 +36,18 @@
 <rect width="800" height="800" fill="url(#bg)"/>
 <ellipse cx="400" cy="640" rx="240" ry="34" fill="url(#floor)"/>
 
-  <rect x="300" y="300" width="200" height="300" rx="26" fill="url(#shell)" stroke="#C7D3D1" stroke-width="3"/>
-  <rect x="280" y="590" width="240" height="26" rx="13" fill="#B7C4C2"/>
-  <circle cx="310" cy="628" r="16" fill="#2B3A39"/><circle cx="490" cy="628" r="16" fill="#2B3A39"/>
-  <rect x="320" y="200" width="160" height="110" rx="14" fill="url(#screen)" stroke="#C7D3D1" stroke-width="3"/>
+  <rect x="300" y="300" width="200" height="300" rx="26" fill="url(#shell)" stroke="#C7D0DC" stroke-width="3"/>
+  <rect x="280" y="590" width="240" height="26" rx="13" fill="#B7C1CE"/>
+  <circle cx="310" cy="628" r="16" fill="#2B3442"/><circle cx="490" cy="628" r="16" fill="#2B3442"/>
+  <rect x="320" y="200" width="160" height="110" rx="14" fill="url(#screen)" stroke="#C7D0DC" stroke-width="3"/>
   
-  <rect x="338" y="222" width="52.08" height="10" rx="5" fill="#5FD3C4" opacity="0.9"/>
-  <rect x="338" y="244" width="86.8" height="7" rx="3.5" fill="#8FB7B2" opacity="0.55"/>
-  <rect x="338" y="260" width="68.2" height="7" rx="3.5" fill="#8FB7B2" opacity="0.4"/>
+  <rect x="338" y="222" width="52.08" height="10" rx="5" fill="#7FB2E5" opacity="0.9"/>
+  <rect x="338" y="244" width="86.8" height="7" rx="3.5" fill="#8FA7C4" opacity="0.55"/>
+  <rect x="338" y="260" width="68.2" height="7" rx="3.5" fill="#8FA7C4" opacity="0.4"/>
   <rect x="335" y="360" width="130" height="10" rx="5" fill="url(#teal)"/>
-  <circle cx="400" cy="440" r="34" fill="#F2F6F6" stroke="#C7D3D1" stroke-width="3"/><circle cx="400" cy="440" r="13" fill="#E0484B"/>
-  <path d="M480 330 L 590 250 L 640 330" stroke="#A9B5B4" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="590" cy="250" r="14" fill="#8C9998"/>
-  <rect x="615" y="320" width="50" height="110" rx="20" fill="url(#shell)" stroke="#C7D3D1" stroke-width="3" transform="rotate(-12 640 375)"/>
-  <rect x="628" y="418" width="24" height="26" rx="6" fill="#0F766E" transform="rotate(-12 640 375)"/>
+  <circle cx="400" cy="440" r="34" fill="#F2F5F9" stroke="#C7D0DC" stroke-width="3"/><circle cx="400" cy="440" r="13" fill="#E0484B"/>
+  <path d="M480 330 L 590 250 L 640 330" stroke="#A9B3C0" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="590" cy="250" r="14" fill="#8C96A4"/>
+  <rect x="615" y="320" width="50" height="110" rx="20" fill="url(#shell)" stroke="#C7D0DC" stroke-width="3" transform="rotate(-12 640 375)"/>
+  <rect x="628" y="418" width="24" height="26" rx="6" fill="#1D4E89" transform="rotate(-12 640 375)"/>
 </svg>

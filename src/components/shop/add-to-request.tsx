@@ -9,7 +9,20 @@ import { QuantityStepper } from "./quantity-stepper";
 import { cn } from "@/lib/utils";
 
 /** Compact button used on product cards. */
-export function AddToRequestButton({ productId, slug, disabled, className }: { productId: string; slug: string; disabled?: boolean; className?: string }) {
+export function AddToRequestButton({
+  productId,
+  slug,
+  disabled,
+  className,
+  quiet = false,
+}: {
+  productId: string;
+  slug: string;
+  disabled?: boolean;
+  className?: string;
+  /** Outlined style for product grids, where many buttons sit side by side. */
+  quiet?: boolean;
+}) {
   const t = useTranslations("product");
   const [added, setAdded] = useState(false);
   return (
@@ -21,7 +34,7 @@ export function AddToRequestButton({ productId, slug, disabled, className }: { p
         setAdded(true);
         window.setTimeout(() => setAdded(false), 1800);
       }}
-      className={buttonClasses(added ? "secondary" : "primary", "md", cn("w-full", className))}
+      className={buttonClasses(added || quiet ? "secondary" : "primary", "md", cn("w-full", quiet && !added && "border-primary/35 text-primary hover:bg-primary hover:text-white", className))}
       aria-live="polite"
     >
       {added ? <Check className="h-4 w-4" aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}

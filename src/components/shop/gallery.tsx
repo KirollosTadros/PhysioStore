@@ -21,7 +21,7 @@ export function Gallery({ images, name }: { images: { path: string; alt: string 
     <div>
       <div
         ref={track}
-        className="flex snap-x snap-mandatory overflow-x-auto rounded-[14px] border border-border bg-[#F3F8F7] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto rounded-[14px] border border-border bg-[#F3F6FA] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onScroll={(e) => {
           const el = e.currentTarget;
           const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
@@ -71,7 +71,7 @@ export function Gallery({ images, name }: { images: { path: string; alt: string 
                 aria-label={t("showImage", { index: i + 1 })}
                 aria-current={i === index}
                 className={cn(
-                  "relative h-20 w-20 overflow-hidden rounded-[8px] border-2 bg-[#F3F8F7] transition-colors",
+                  "relative h-20 w-20 overflow-hidden rounded-[8px] border-2 bg-[#F3F6FA] transition-colors",
                   i === index ? "border-primary" : "border-transparent hover:border-border-input",
                 )}
               >

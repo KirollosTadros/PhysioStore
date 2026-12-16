@@ -146,7 +146,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 href={`/categories/${c.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-[14px] border border-border bg-surface transition-colors hover:border-primary/50 sm:flex-row sm:items-center"
               >
-                <span className="relative block aspect-[4/3] w-full shrink-0 bg-[#F3F8F7] sm:aspect-square sm:w-32 lg:w-36">
+                <span className="relative block aspect-[4/3] w-full shrink-0 bg-[#F3F6FA] sm:aspect-square sm:w-32 lg:w-36">
                   <Image src={imageUrl(c.imagePath)} alt="" fill sizes="160px" className="object-cover transition-transform duration-200 group-hover:scale-[1.04]" unoptimized />
                 </span>
                 <span className="flex flex-1 flex-col gap-1 p-3 sm:p-4">

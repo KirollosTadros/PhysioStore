@@ -14,7 +14,7 @@ export function buttonClasses(variant: Variant = "primary", size: Size = "md", c
     variant === "primary" && "bg-primary text-white hover:bg-primary-dark",
     variant === "secondary" && "border border-border-input bg-surface text-ink hover:border-primary hover:text-primary",
     variant === "ghost" && "text-primary hover:bg-primary-tint",
-    variant === "accent" && "bg-accent text-ink hover:bg-[#ea9529]",
+    variant === "accent" && "bg-accent text-ink hover:bg-[#b5862f]",
     variant === "danger" && "border border-danger-fg/40 bg-surface text-danger-fg hover:bg-danger-bg",
     variant === "inverted" && "bg-white text-primary-deep hover:bg-primary-tint",
     className,

@@ -140,7 +140,7 @@ export default async function AdminProductsPage({ params, searchParams }: PagePr
                     <tr key={p.id} className="border-b border-border last:border-0 max-md:grid max-md:grid-cols-[56px_1fr_auto] max-md:gap-x-3 max-md:px-3 max-md:py-3">
                       <td className="px-4 py-3 max-md:contents">
                         <div className="flex items-center gap-3 max-md:contents">
-                          <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-[10px] border border-border bg-[#F3F8F7] max-md:row-span-3">
+                          <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-[10px] border border-border bg-[#F3F6FA] max-md:row-span-3">
                             <Image src={imageUrl(p.image)} alt="" fill sizes="56px" className="object-cover" unoptimized={!p.image || p.image.endsWith(".svg")} />
                           </span>
                           <span className="min-w-0 max-md:col-start-2">

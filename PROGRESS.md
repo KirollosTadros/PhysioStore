@@ -13,8 +13,9 @@ Branch: `overnight-build`. Local stack: `supabase start` (images already pulled)
 
 - [x] **M3 done**: listing/category/search pages with filters (screenshots `m3-r1..r5`); admin shell; products list; product editor with uploads, preview, publish checks; categories and brands admin (screenshots `m3-admin-r1..r5`); Playwright e2e `tests/e2e/admin-product.spec.ts` proves "admin adds and publishes; found in both languages". 125 Vitest tests + 1 e2e passing.
 
+- [x] **M4 done**: cart, complete profile (ACC-2), checkout with idempotent "Request order", orders list, address book, settings with account deletion; bilingual order emails via the outbox + `npm run jobs:emails` (Mailpit locally, Resend with a test-address guard); bilingual Supabase auth emails. E2E: Arabic 360 px journey registration → verify → profile → request (acceptance 13), guest cart kept after sign-in (acceptance 1); email retry (acceptance 10). Screenshots `m4-r1..r3`.
+
 ## Next
-- M4: cart, checkout, complete profile, addresses, order pages, emails (outbox + sender job).
 - M5: admin dashboard, waiting list, quote editor, providers, statuses, notes, payments, audit log, users/roles.
 
 ## How to check state

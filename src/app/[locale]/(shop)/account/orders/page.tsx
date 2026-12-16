@@ -99,9 +99,11 @@ function OrderRow({
           <span className="text-[16px] font-bold text-ink">{labels.order}</span>
           <StatusBadge status={o.status} label={labels.status} />
         </div>
-        <p className="mt-1 flex flex-wrap gap-x-1.5 text-[14px] text-muted">
+        <p className="mt-1 flex flex-col text-[14px] text-muted sm:flex-row sm:gap-x-1.5">
           <span className="whitespace-nowrap">{labels.placed}</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
           <span className="whitespace-nowrap">{labels.items}</span>
         </p>
         <p className="mt-1 text-[14px]">

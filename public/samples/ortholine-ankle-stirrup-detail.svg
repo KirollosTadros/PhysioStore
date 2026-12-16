@@ -2,28 +2,28 @@
 
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FBFDFD"/><stop offset="1" stop-color="#EEF4F3"/>
+    <stop offset="0" stop-color="#FBFCFE"/><stop offset="1" stop-color="#EEF2F7"/>
   </linearGradient>
   <radialGradient id="floor" cx="0.5" cy="0.5" r="0.5">
-    <stop offset="0" stop-color="#12302E" stop-opacity="0.22"/><stop offset="1" stop-color="#12302E" stop-opacity="0"/>
+    <stop offset="0" stop-color="#0F1C2E" stop-opacity="0.22"/><stop offset="1" stop-color="#0F1C2E" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5E4"/>
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3EC"/>
   </linearGradient>
   <linearGradient id="shellSide" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#C9D5D3"/><stop offset="1" stop-color="#E6EDEC"/>
+    <stop offset="0" stop-color="#C9D2DE"/><stop offset="1" stop-color="#E6EBF2"/>
   </linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#16403C"/><stop offset="1" stop-color="#0B2725"/>
+    <stop offset="0" stop-color="#173A66"/><stop offset="1" stop-color="#0C2340"/>
   </linearGradient>
   <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#14968B"/><stop offset="1" stop-color="#0F766E"/>
+    <stop offset="0" stop-color="#2F6DB5"/><stop offset="1" stop-color="#1D4E89"/>
   </linearGradient>
   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#B9C4C3"/><stop offset="0.45" stop-color="#F4F7F7"/><stop offset="1" stop-color="#A9B5B4"/>
+    <stop offset="0" stop-color="#B9C2CE"/><stop offset="0.45" stop-color="#F4F6F9"/><stop offset="1" stop-color="#A9B3C0"/>
   </linearGradient>
   <linearGradient id="fabric" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3B4A49"/><stop offset="1" stop-color="#1F2B2A"/>
+    <stop offset="0" stop-color="#3B4554"/><stop offset="1" stop-color="#1F2733"/>
   </linearGradient>
   <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#D9D5CB"/>
@@ -36,11 +36,11 @@
 <rect width="800" height="800" fill="url(#bg)"/>
 <ellipse cx="400" cy="650" rx="180" ry="34" fill="url(#floor)"/>
 
-  <path d="M270 200 C 260 180, 330 170, 340 200 L 360 560 C 360 610, 300 620, 280 580 Z" fill="url(#shell)" stroke="#C7D3D1" stroke-width="3"/>
-  <path d="M530 200 C 540 180, 470 170, 460 200 L 440 560 C 440 610, 500 620, 520 580 Z" fill="url(#shell)" stroke="#C7D3D1" stroke-width="3"/>
-  <path d="M290 230 L 330 230 L 345 520 L 300 520 Z" fill="#DDF1EE"/>
-  <path d="M510 230 L 470 230 L 455 520 L 500 520 Z" fill="#DDF1EE"/>
-  <path d="M290 590 C 330 640, 470 640, 510 590 L 500 570 C 460 600, 340 600, 300 570 Z" fill="#B7C4C2"/>
-  <rect x="300" y="300" width="200" height="30" rx="8" fill="#0F766E"/>
-  <rect x="300" y="420" width="200" height="30" rx="8" fill="#0F766E"/>
+  <path d="M270 200 C 260 180, 330 170, 340 200 L 360 560 C 360 610, 300 620, 280 580 Z" fill="url(#shell)" stroke="#C7D0DC" stroke-width="3"/>
+  <path d="M530 200 C 540 180, 470 170, 460 200 L 440 560 C 440 610, 500 620, 520 580 Z" fill="url(#shell)" stroke="#C7D0DC" stroke-width="3"/>
+  <path d="M290 230 L 330 230 L 345 520 L 300 520 Z" fill="#E5EDF7"/>
+  <path d="M510 230 L 470 230 L 455 520 L 500 520 Z" fill="#E5EDF7"/>
+  <path d="M290 590 C 330 640, 470 640, 510 590 L 500 570 C 460 600, 340 600, 300 570 Z" fill="#B7C1CE"/>
+  <rect x="300" y="300" width="200" height="30" rx="8" fill="#1D4E89"/>
+  <rect x="300" y="420" width="200" height="30" rx="8" fill="#1D4E89"/>
 </svg>

@@ -2,18 +2,18 @@
 
 /* Section 10 design tokens */
 @theme {
-  --color-primary: #0f766e;
-  --color-primary-dark: #115e59;
-  --color-primary-deep: #0b3f3c;
-  --color-primary-tint: #ddf1ee;
-  --color-accent: #f4a340;
-  --color-accent-soft: #fdeed9;
-  --color-ink: #12302e;
-  --color-muted: #4b6462;
-  --color-background: #f5faf9;
+  --color-primary: #1d4e89;
+  --color-primary-dark: #163d6d;
+  --color-primary-deep: #0c2340;
+  --color-primary-tint: #e5edf7;
+  --color-accent: #c9973f;
+  --color-accent-soft: #f6edda;
+  --color-ink: #0f1c2e;
+  --color-muted: #4a5567;
+  --color-background: #f5f7fa;
   --color-surface: #ffffff;
-  --color-border: #d5e3e1;
-  --color-border-input: #78908d;
+  --color-border: #dce2ea;
+  --color-border-input: #7b8696;
 
   --color-info-fg: #1e4e8c;
   --color-info-bg: #e0edfb;
@@ -23,8 +23,8 @@
   --color-success-bg: #dcfce7;
   --color-danger-fg: #b42318;
   --color-danger-bg: #fee4e2;
-  --color-neutral-fg: #4b6462;
-  --color-neutral-bg: #e8efee;
+  --color-neutral-fg: #4a5567;
+  --color-neutral-bg: #eceff4;
 
   --font-sans: var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
@@ -32,7 +32,7 @@
   --radius-control: 8px;
   --radius-card: 14px;
 
-  --shadow-menu: 0 12px 32px -8px rgb(18 48 46 / 0.18), 0 2px 6px rgb(18 48 46 / 0.06);
+  --shadow-menu: 0 12px 32px -8px rgb(15 28 46 / 0.18), 0 2px 6px rgb(15 28 46 / 0.06);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -156,15 +156,15 @@
   /* Subtle clinical grid used behind hero art. */
   .bg-clinical-grid {
     background-image:
-      linear-gradient(to right, rgb(15 118 110 / 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 118 110 / 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgb(29 78 137 / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(29 78 137 / 0.07) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
   .plinth {
     background:
-      radial-gradient(120% 85% at 50% 100%, rgb(15 118 110 / 0.10), transparent 60%),
-      linear-gradient(180deg, #ffffff 0%, #eef6f5 100%);
+      radial-gradient(120% 85% at 50% 100%, rgb(29 78 137 / 0.10), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #eef3f9 100%);
   }
 }
 

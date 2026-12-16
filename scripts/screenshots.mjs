@@ -11,7 +11,8 @@ const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const round = process.argv[2] ?? "round-1";
 const filter = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null;
 const scale = Number((process.argv.find((a) => a.startsWith("--scale=")) ?? "--scale=1").split("=")[1]);
-const widths = [360, 768, 1440];
+const widthArg = process.argv.find((a) => a.startsWith("--widths="));
+const widths = widthArg ? widthArg.split("=")[1].split(",").map(Number) : [360, 768, 1440];
 const locales = ["ar", "en"];
 
 const pages = [
@@ -141,7 +142,7 @@ for (const p of pages) {
     continue;
   }
   for (const locale of locales) {
-    for (const width of p.widths ?? widths) {
+    for (const width of widthArg ? widths : p.widths ?? widths) {
       const page = await ctx.newPage();
       await page.setViewportSize({ width, height: width < 500 ? 780 : 900 });
       await page.goto(`${BASE}/${locale}`, { waitUntil: "domcontentloaded" });

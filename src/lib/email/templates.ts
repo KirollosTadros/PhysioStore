@@ -143,25 +143,25 @@ export function renderEmail(type: EmailType, language: Lang, data: EmailData, si
 
   const rows = items
     .map(
-      (i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e3ebea;font-size:15px;color:#12302e">${esc(lang === "ar" ? i.nameAr : i.nameEn)} × ${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid #e3ebea;font-size:14px;color:#5b6f6d;text-align:${lang === "ar" ? "left" : "right"};white-space:nowrap">${esc(formatPriceRange(i.priceMin * i.quantity, i.priceMax * i.quantity, lang))}</td></tr>`,
+      (i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:15px;color:#0f1c2e">${esc(lang === "ar" ? i.nameAr : i.nameEn)} × ${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:14px;color:#56627a;text-align:${lang === "ar" ? "left" : "right"};white-space:nowrap">${esc(formatPriceRange(i.priceMin * i.quantity, i.priceMax * i.quantity, lang))}</td></tr>`,
     )
     .join("");
 
   const html = `<!doctype html>
 <html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.subject)}</title></head>
-<body style="margin:0;background:#f4f8f7;font-family:Segoe UI,Tahoma,Arial,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8f7;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;border:1px solid #dfe8e6;overflow:hidden" dir="${dir}">
-<tr><td style="background:#0b3f3c;padding:18px 24px;color:#ffffff;font-size:18px;font-weight:700;text-align:${align}">${brand}</td></tr>
+<body style="margin:0;background:#f4f6f9;font-family:Segoe UI,Tahoma,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;border:1px solid #dee4ec;overflow:hidden" dir="${dir}">
+<tr><td style="background:#0c2340;padding:18px 24px;color:#ffffff;font-size:18px;font-weight:700;text-align:${align}">${brand}</td></tr>
 <tr><td style="padding:24px;text-align:${align}">
-<h1 style="margin:0 0 12px;font-size:22px;color:#12302e">${esc(c.heading)}</h1>
-${c.body.map((p) => `<p style="margin:0 0 10px;font-size:16px;line-height:1.6;color:#12302e">${esc(p)}</p>`).join("")}
+<h1 style="margin:0 0 12px;font-size:22px;color:#0f1c2e">${esc(c.heading)}</h1>
+${c.body.map((p) => `<p style="margin:0 0 10px;font-size:16px;line-height:1.6;color:#0f1c2e">${esc(p)}</p>`).join("")}
 ${rows ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0">${rows}</table>` : ""}
-${estimate ? `<p style="margin:8px 0;font-size:15px;color:#5b6f6d">${estimateLabel}: <strong style="color:#12302e">${esc(estimate)}</strong></p>` : ""}
-${total ? `<p style="margin:8px 0;font-size:16px;color:#5b6f6d">${totalLabel}: <strong style="color:#12302e">${esc(total)}</strong></p>` : ""}
-${c.link ? `<p style="margin:20px 0 4px"><a href="${esc(c.link)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:8px">${esc(c.cta ?? "")}</a></p>` : ""}
+${estimate ? `<p style="margin:8px 0;font-size:15px;color:#56627a">${estimateLabel}: <strong style="color:#0f1c2e">${esc(estimate)}</strong></p>` : ""}
+${total ? `<p style="margin:8px 0;font-size:16px;color:#56627a">${totalLabel}: <strong style="color:#0f1c2e">${esc(total)}</strong></p>` : ""}
+${c.link ? `<p style="margin:20px 0 4px"><a href="${esc(c.link)}" style="display:inline-block;background:#1d4e89;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:8px">${esc(c.cta ?? "")}</a></p>` : ""}
 </td></tr>
-<tr><td style="padding:16px 24px;background:#f4f8f7;font-size:13px;color:#5b6f6d;text-align:${align}">${lang === "ar" ? "وصلتك هذه الرسالة لأن لديك طلبًا في فيزيو ستور." : "You received this email because you have an order with PhysioStore."}</td></tr>
+<tr><td style="padding:16px 24px;background:#f4f6f9;font-size:13px;color:#56627a;text-align:${align}">${lang === "ar" ? "وصلتك هذه الرسالة لأن لديك طلبًا في فيزيو ستور." : "You received this email because you have an order with PhysioStore."}</td></tr>
 </table></td></tr></table></body></html>`;
 
   const text = [
