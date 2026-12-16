@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { EntityFormDialog, type FieldDef } from "./entity-form-dialog";
 import type { AdminBrand, AdminCategory } from "@/lib/server/admin-taxonomy";
 
-function Saved({ text }: { text: string | null }) {
+export function Saved({ text }: { text: string | null }) {
   return (
     <div aria-live="polite">
       {text && (

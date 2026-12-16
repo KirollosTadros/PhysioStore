@@ -10,6 +10,7 @@ export function ConfirmDialog({
   confirmLabel,
   cancelLabel,
   onConfirm,
+  onCancel,
   danger,
 }: {
   trigger: (open: () => void) => ReactNode;
@@ -18,6 +19,8 @@ export function ConfirmDialog({
   confirmLabel: string;
   cancelLabel: string;
   onConfirm: () => void | Promise<void>;
+  /** Called when the dialog closes without confirming (button or Esc). */
+  onCancel?: () => void;
   danger?: boolean;
 }) {
   const id = useId();
@@ -28,6 +31,7 @@ export function ConfirmDialog({
       <dialog
         id={id}
         aria-labelledby={`${id}-title`}
+        onCancel={() => onCancel?.()}
         className="m-auto w-[min(92vw,420px)] rounded-[14px] bg-surface p-0 shadow-menu backdrop:bg-ink/40"
       >
         <div className="p-6">
@@ -36,7 +40,14 @@ export function ConfirmDialog({
           </h2>
           <p className="mt-2 text-muted">{body}</p>
           <div className="mt-6 flex flex-wrap justify-end gap-3">
-            <Button variant="secondary" onClick={() => dialog()?.close()} autoFocus>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                dialog()?.close();
+                onCancel?.();
+              }}
+              autoFocus
+            >
               {cancelLabel}
             </Button>
             <Button

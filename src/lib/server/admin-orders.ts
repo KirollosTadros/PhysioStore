@@ -23,6 +23,7 @@ export interface StaffOrderRow {
   customerName: string | null;
   customerPhone: string | null;
   governorate: string | null;
+  governorateAr: string | null;
   itemCount: number;
   estimateMin: number;
   estimateMax: number;
@@ -52,6 +53,7 @@ export async function listStaffOrders(ctx: AuthContext, input: z.infer<typeof st
     customerName: (r.customer_name as string) ?? null,
     customerPhone: (r.customer_phone as string) ?? null,
     governorate: (r.governorate as string) ?? null,
+    governorateAr: (r.governorate_ar as string) ?? null,
     itemCount: Number(r.item_count),
     estimateMin: r.estimate_min as number,
     estimateMax: r.estimate_max as number,

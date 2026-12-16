@@ -119,7 +119,7 @@ export default async function AdminOrdersPage({ params, searchParams }: PageProp
                         <div className="font-medium text-ink">{o.customerName ?? "—"}</div>
                         <div className="text-[13px] text-muted">
                           {o.customerPhone && <span dir="ltr">{formatEgyptianMobile(o.customerPhone)}</span>}
-                          {o.governorate && <span> · {o.governorate}</span>}
+                          {o.governorate && <span> · {locale === "ar" ? o.governorateAr ?? o.governorate : o.governorate}</span>}
                         </div>
                       </td>
                       <td className="px-4 py-3 align-top tabular-nums">
