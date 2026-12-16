@@ -21,7 +21,7 @@ export async function SiteFooter() {
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-white px-4 font-semibold text-primary-deep transition-colors hover:bg-primary-tint"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-[8px] bg-white px-4 font-semibold text-primary-deep transition-colors hover:bg-primary-tint"
           >
             <WhatsAppIcon /> {tc("whatsapp")}
           </a>

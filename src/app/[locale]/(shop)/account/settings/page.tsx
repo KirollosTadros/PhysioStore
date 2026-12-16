@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";
+import { formatEgyptianMobile } from "@/lib/phone";
 import { getMe } from "@/lib/server/account";
 import { DeleteAccount, ProfileSettings } from "@/components/account/settings-forms";
 import { buttonClasses } from "@/components/ui/button";
@@ -32,7 +33,7 @@ export default async function SettingsPage({ params }: PageProps<"/[locale]/acco
     <div className="container-page max-w-3xl space-y-6 py-6 md:py-10">
       <h1 className="text-[28px] font-bold leading-tight text-ink md:text-[34px]">{t("title")}</h1>
       <Section id="s-profile" title={t("profile")}>
-        <ProfileSettings initial={{ fullName: me.fullName ?? "", phone: me.phone ?? "", language: me.language }} email={me.email ?? ""} />
+        <ProfileSettings initial={{ fullName: me.fullName ?? "", phone: me.phone ? formatEgyptianMobile(me.phone) : "", language: me.language }} email={me.email ?? ""} />
       </Section>
       <Section id="s-password" title={t("password")}>
         <Link href="/forgot-password" className={buttonClasses("secondary", "md")}>

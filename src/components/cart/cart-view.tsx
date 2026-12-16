@@ -176,7 +176,7 @@ function CartRow({ r, locale }: { r: ResolvedLine; locale: Locale }) {
       <div className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:flex-col sm:items-end sm:justify-between">
         <QuantityStepper size="sm" value={r.line.quantity} onChange={(q) => cart.setQuantity(p.id, q)} label={`${name}`} />
         <div className="flex items-center gap-3">
-          <span className="text-[15px] font-semibold tabular-nums text-primary-deep">
+          <span className="whitespace-nowrap text-[14px] font-semibold tabular-nums text-primary-deep sm:text-[15px]">
             {formatPriceRange(p.priceMin * r.line.quantity, p.priceMax * r.line.quantity, locale)}
           </span>
           <RemoveButton id={p.id} name={name} />

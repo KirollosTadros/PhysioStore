@@ -160,7 +160,7 @@ export function CheckoutForm({ addresses: initialAddresses, governorates }: { ad
 
   const canSubmit = !busy && !loading && !error && blocked.length === 0 && available.length > 0 && !!addressId && !adding;
   const submitButton = (
-    <Button size="lg" className="w-full" disabled={!canSubmit} onClick={submit}>
+    <Button size="lg" className="w-full whitespace-nowrap" disabled={!canSubmit} onClick={submit}>
       {busy ? t("sending") : t("submit")}
     </Button>
   );
@@ -290,6 +290,11 @@ export function CheckoutForm({ addresses: initialAddresses, governorates }: { ad
             </div>
           )}
           <div className="mt-5 hidden lg:block">{submitButton}</div>
+          {adding && (
+            <p role="status" className="mt-2 text-[14px] font-medium text-[#9a5b00]">
+              {t("saveAddressFirst")}
+            </p>
+          )}
           <p className="mt-3 flex items-start gap-2 text-[14px] text-muted">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success-fg" aria-hidden="true" />
             {t("notPayment")} {tacc("waitingBody")}
@@ -309,11 +314,11 @@ export function CheckoutForm({ addresses: initialAddresses, governorates }: { ad
         <div className="container-page flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-[12px] text-muted">{t("estimate")}</p>
-            <p className="truncate text-[15px] font-bold text-ink tabular-nums">
+            <p className="text-[14px] font-bold leading-tight text-ink tabular-nums">
               {estimate.max > 0 ? formatPriceRange(estimate.min + (fee ?? 0), estimate.max + (fee ?? 0), locale) : "—"}
             </p>
           </div>
-          <div className="w-[55%] shrink-0">{submitButton}</div>
+          <div className="shrink-0 [&>button]:px-5">{submitButton}</div>
         </div>
       </div>
     </div>

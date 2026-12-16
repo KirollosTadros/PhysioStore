@@ -66,8 +66,8 @@ export function AddressFields({
       </SelectField>
       <TextField id={`${idPrefix}-city`} label={t("city")} required value={value.city} onChange={set("city")} error={errors.city} maxLength={120} autoComplete="address-level2" />
       <TextField id={`${idPrefix}-street`} wrapperClassName="sm:col-span-2" label={t("street")} required value={value.street} onChange={set("street")} error={errors.street} maxLength={200} autoComplete="address-line1" />
-      <div className="grid grid-cols-3 gap-3 sm:col-span-2">
-        <TextField id={`${idPrefix}-building`} label={t("building")} required value={value.building} onChange={set("building")} error={errors.building} maxLength={60} />
+      <div className="grid grid-cols-2 gap-3 sm:col-span-2 sm:grid-cols-3">
+        <TextField id={`${idPrefix}-building`} wrapperClassName="col-span-2 sm:col-span-1" label={t("building")} required value={value.building} onChange={set("building")} error={errors.building} maxLength={60} />
         <TextField id={`${idPrefix}-floor`} label={t("floor")} optionalLabel={tc("optional")} value={value.floor} onChange={set("floor")} maxLength={30} />
         <TextField id={`${idPrefix}-apartment`} label={t("apartment")} optionalLabel={tc("optional")} value={value.apartment} onChange={set("apartment")} maxLength={30} />
       </div>

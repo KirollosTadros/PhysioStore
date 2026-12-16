@@ -42,6 +42,9 @@ const pages = [
   { name: "quote-above", path: "/account/orders/{aboveOrder}", auth: "customer" },
   { name: "orders", path: "/account/orders", auth: "customer" },
   { name: "addresses", path: "/account/addresses", auth: "customer" },
+  { name: "settings", path: "/account/settings", auth: "customer" },
+  { name: "complete-profile", path: "/account/complete-profile?next=%2Fcheckout", auth: "incomplete" },
+  { name: "checkout-new-address", path: "/checkout", cart: true, auth: "noaddress" },
   { name: "admin-dashboard", path: "/admin", auth: "admin" },
   { name: "admin-orders", path: "/admin/orders", auth: "admin" },
   { name: "admin-order", path: "/admin/orders/{checkingOrder}", auth: "admin" },
@@ -68,9 +71,30 @@ mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 
+// Fresh customers for the first-order pages: "incomplete" has only an email and
+// name; "noaddress" has name and phone but no saved address yet.
+async function freshCustomer(who) {
+  const { createClient } = await import("@supabase/supabase-js");
+  const { config } = await import("dotenv");
+  config({ path: ".env.local", quiet: true });
+  const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+  const email = `shots.${who}@physio-store.test`;
+  const password = "Demo-shots-2026!";
+  const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  let user = list.users.find((u) => u.email === email);
+  if (!user) {
+    const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: "Nour Samir", language: "ar" } });
+    if (error) throw error;
+    user = data.user;
+  }
+  await admin.from("addresses").delete().eq("user_id", user.id);
+  await admin.from("profiles").update({ full_name: "Nour Samir", phone: who === "incomplete" ? null : "+201005556677" }).eq("id", user.id);
+  return { email, password };
+}
+
 async function signIn(context, who) {
   const page = await context.newPage();
-  const account = who === "admin" ? DEMO_ADMIN : DEMO_CUSTOMER;
+  const account = who === "admin" ? DEMO_ADMIN : who === "incomplete" || who === "noaddress" ? await freshCustomer(who) : DEMO_CUSTOMER;
   await page.goto(`${BASE}/en/sign-in`);
   await page.getByLabel("Email").fill(account.email);
   await page.getByLabel("Password").fill(account.password);

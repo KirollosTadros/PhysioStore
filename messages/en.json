@@ -581,7 +581,8 @@
     "rateLimited": "Too many attempts. Wait a minute and try again.",
     "genericError": "We could not send your request. Your items are still saved. Try again.",
     "edit": "Edit request",
-    "notPayment": "This is a request, not a payment."
+    "notPayment": "This is a request, not a payment.",
+    "saveAddressFirst": "Save the address to send your request."
   },
   "profile": {
     "title": "Complete your details",

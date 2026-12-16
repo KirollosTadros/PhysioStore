@@ -73,7 +73,8 @@ function OrderRow({
   labels: { order: string; placed: string; items: string; status: string; amountLabel: string; action: string | null };
 }) {
   const amount = showsQuote(o) ? formatPrice(o.quote!.total, locale) : formatPriceRange(o.estimateMin, o.estimateMax, locale);
-  const thumbs = o.items.slice(0, 3);
+  const first = o.items[0];
+  const extra = o.items.length - 1;
   const quoted = o.status === "quoted";
   return (
     <Link
@@ -83,20 +84,25 @@ function OrderRow({
         quoted ? "border-accent/70 ring-1 ring-accent/40" : "border-border",
       )}
     >
-      <div className="flex shrink-0 -space-x-3 rtl:space-x-reverse">
-        {thumbs.map((i) => (
-          <span key={i.id} className="relative h-12 w-12 overflow-hidden rounded-[8px] border-2 border-surface bg-background shadow-sm md:h-14 md:w-14">
-            <Image src={imageUrl(i.imagePath)} alt="" fill sizes="56px" className="object-cover" unoptimized={i.imagePath?.endsWith(".svg")} />
+      <span className="relative h-16 w-16 shrink-0 md:h-20 md:w-20">
+        <span className="absolute inset-0 overflow-hidden rounded-[10px] border border-border bg-background">
+          <Image src={imageUrl(first?.imagePath)} alt="" fill sizes="80px" className="object-cover" unoptimized={first?.imagePath?.endsWith(".svg")} />
+        </span>
+        {extra > 0 && (
+          <span className="absolute -bottom-1.5 -end-1.5 grid h-7 min-w-7 place-items-center rounded-full border-2 border-surface bg-primary-deep px-1.5 text-[12px] font-bold text-white tabular-nums">
+            <bdi dir="ltr">+{extra}</bdi>
           </span>
-        ))}
-      </div>
+        )}
+      </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-[16px] font-bold text-ink">{labels.order}</span>
           <StatusBadge status={o.status} label={labels.status} />
         </div>
-        <p className="mt-1 text-[14px] text-muted">
-          {labels.placed} · {labels.items}
+        <p className="mt-1 flex flex-wrap gap-x-1.5 text-[14px] text-muted">
+          <span className="whitespace-nowrap">{labels.placed}</span>
+          <span aria-hidden="true">·</span>
+          <span className="whitespace-nowrap">{labels.items}</span>
         </p>
         <p className="mt-1 text-[14px]">
           <span className="text-muted">{labels.amountLabel}: </span>

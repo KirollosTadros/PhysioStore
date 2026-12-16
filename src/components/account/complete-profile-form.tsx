@@ -125,7 +125,7 @@ export function CompleteProfileForm({
       ) : (
         <form onSubmit={submit} noValidate className="space-y-6">
           {formError && <FormAlert>{formError}</FormAlert>}
-          <fieldset className="space-y-4 rounded-[12px] border border-border bg-surface p-5 md:p-6">
+          <div className="rounded-[12px] border border-border bg-surface p-5 md:p-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField id="cp-fullName" label={t("fullName")} required value={fullName} onChange={(e) => setFullName(e.target.value)} error={errors.fullName} autoComplete="name" maxLength={120} />
               <TextField
@@ -143,12 +143,14 @@ export function CompleteProfileForm({
                 autoComplete="tel-national"
               />
             </div>
-          </fieldset>
+          </div>
           {needAddress && (
-            <fieldset className="space-y-4 rounded-[12px] border border-border bg-surface p-5 md:p-6">
-              <legend className="float-start mb-1 w-full text-[17px] font-bold text-ink">{t("firstAddress")}</legend>
+            <section aria-labelledby="cp-address-title" className="space-y-4 rounded-[12px] border border-border bg-surface p-5 md:p-6">
+              <h2 id="cp-address-title" className="text-[17px] font-bold text-ink">
+                {t("firstAddress")}
+              </h2>
               <AddressFields value={address} onChange={setAddress} errors={errors} governorates={governorates} locale={locale} idPrefix="cp" />
-            </fieldset>
+            </section>
           )}
           <Button type="submit" size="lg" className="w-full sm:w-auto sm:min-w-[240px]" disabled={busy}>
             {busy ? tc("loading") : t("save")}

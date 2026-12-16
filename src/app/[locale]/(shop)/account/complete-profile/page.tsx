@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";
+import { formatEgyptianMobile } from "@/lib/phone";
 import { getMe } from "@/lib/server/account";
 import { getGovernorates } from "@/lib/server/catalog";
 import { safeNext } from "@/lib/safe-next";
@@ -26,7 +27,7 @@ export default async function CompleteProfilePage({ params, searchParams }: Page
       <p className="mt-2 text-[16px] leading-relaxed text-muted">{t("lead")}</p>
       <div className="mt-6">
         <CompleteProfileForm
-          initial={{ fullName: me.fullName ?? "", phone: me.phone ?? "" }}
+          initial={{ fullName: me.fullName ?? "", phone: me.phone ? formatEgyptianMobile(me.phone) : "" }}
           missing={me.missing}
           email={me.email ?? ""}
           governorates={governorates}
