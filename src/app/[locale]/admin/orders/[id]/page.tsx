@@ -157,8 +157,27 @@ export default async function AdminOrderPage({ params }: PageProps<"/[locale]/ad
                       {" · "}
                       {q.decidedAt ? t("decidedAt", { date: formatDateTime(q.decidedAt, locale) }) : t("validUntil", { date: formatDateTime(q.expiresAt, locale) })}
                     </p>
-                    <div className="mt-3 overflow-x-auto">
-                      <table className="w-full min-w-[520px] text-[13px]">
+                    {/* Phones: one block per line; four columns do not fit. */}
+                    <ul className="mt-3 divide-y divide-border text-[13px] sm:hidden">
+                      {q.items.map((i) => (
+                        <li key={i.id} className="py-2">
+                          <p className="text-ink">
+                            {name(i)} × {i.quantity}
+                            {i.isSubstitute && <span className="ms-1 text-primary">({t("substitute")})</span>}
+                          </p>
+                          <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-muted">
+                            <dt>{tq("unitPrice")}</dt>
+                            <dd className="tabular-nums text-ink">{i.isAvailable && i.unitPrice != null ? formatPrice(i.unitPrice, locale) : <span className="text-danger-fg">{t("unavailableItem")}</span>}</dd>
+                            <dt>{tq("provider")}</dt>
+                            <dd>{i.providerName ?? "—"}</dd>
+                            <dt>{tq("unitCost")}</dt>
+                            <dd className="tabular-nums">{i.unitCost != null ? formatPrice(i.unitCost, locale) : "—"}</dd>
+                          </dl>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 hidden sm:block">
+                      <table className="w-full text-[13px]">
                         <thead className="text-muted">
                           <tr>
                             <th className="py-1 text-start font-semibold">{t("items")}</th>

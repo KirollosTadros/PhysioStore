@@ -16,7 +16,7 @@ export function AccountNav() {
   if (pathname.startsWith("/account/complete-profile")) return null;
   return (
     <nav aria-label={t("title")} className="border-b border-border bg-surface">
-      <ul className="container-page flex gap-1 overflow-x-auto">
+      <ul className="container-page flex gap-1 relative overflow-x-auto">
         {ITEMS.map(({ href, key, Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (

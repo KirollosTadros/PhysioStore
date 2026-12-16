@@ -76,7 +76,7 @@ export default async function AdminProductsPage({ params, searchParams }: PagePr
         )}
 
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <nav aria-label={t("statusFilter")} className="-mx-1 overflow-x-auto px-1">
+          <nav aria-label={t("statusFilter")} className="-mx-1 relative overflow-x-auto px-1">
             <ul className="flex w-max gap-1 rounded-full border border-border bg-surface p-1">
               {[undefined, ...PRODUCT_STATUSES].map((s) => {
                 const current = input.status === s;

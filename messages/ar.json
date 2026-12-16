@@ -796,7 +796,20 @@
       "all": "الكل",
       "system": "النظام",
       "before": "قبل",
-      "after": "بعد"
+      "after": "بعد",
+      "entities": {
+        "order": "الطلبات",
+        "quote": "عروض الأسعار",
+        "product": "المنتجات",
+        "provider": "الموردون",
+        "governorate": "رسوم التوصيل",
+        "setting": "الإعدادات",
+        "category": "الأقسام",
+        "brand": "الماركات",
+        "profile": "المستخدمون",
+        "role": "الأدوار",
+        "user": "المستخدمون"
+      }
     }
   },
   "checkout": {

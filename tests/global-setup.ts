@@ -26,6 +26,7 @@ export default async function setup() {
       await db.query("delete from public.orders where created_at >= $1 and (user_id = any($2::uuid[]) or user_id is null)", [start, ids]);
       await db.query("delete from public.email_outbox where created_at >= $1", [start]);
       await db.query("delete from public.products where created_at >= $1", [start]);
+      await db.query("delete from public.providers where created_at >= $1 and name like 'Test Supplier %'", [start]);
       await db.query("delete from public.audit_log where created_at >= $1 and (actor_id = any($2::uuid[]) or actor_id is null)", [start, ids]);
       await db.query("delete from auth.users where id = any($1::uuid[])", [ids]);
       await db.query("commit");

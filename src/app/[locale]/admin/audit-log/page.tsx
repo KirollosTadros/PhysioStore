@@ -55,7 +55,7 @@ export default async function AuditLogPage({ params, searchParams }: PageProps<"
         <p className="mt-1 text-[14px] text-muted">{t("lead")}</p>
       </AdminPageHeader>
       <AdminBody>
-        <nav aria-label={t("filter")} className="-mx-1 overflow-x-auto px-1">
+        <nav aria-label={t("filter")} className="-mx-1 relative overflow-x-auto px-1">
           <ul className="flex w-max gap-1 rounded-full border border-border bg-surface p-1">
             {[null, ...entities].map((en) => (
               <li key={en ?? "all"}>
@@ -64,7 +64,7 @@ export default async function AuditLogPage({ params, searchParams }: PageProps<"
                   aria-current={(input.entity ?? null) === en ? "page" : undefined}
                   className={cn("inline-flex min-h-10 items-center rounded-full px-4 text-[14px] font-semibold", (input.entity ?? null) === en ? "bg-primary text-white" : "text-muted hover:text-ink")}
                 >
-                  {en ?? t("all")}
+                  {en === null ? t("all") : t.has(`entities.${en}`) ? t(`entities.${en}`) : en}
                 </Link>
               </li>
             ))}
@@ -83,7 +83,11 @@ export default async function AuditLogPage({ params, searchParams }: PageProps<"
                 <div className="min-w-0">
                   <p className="text-[14px]">
                     <code className="rounded bg-neutral-bg px-1.5 py-0.5 text-[13px] font-semibold text-ink" dir="ltr">{e.action}</code>
-                    {e.entityId && <span className="ms-2 break-all text-[12px] text-muted" dir="ltr">{e.entityId}</span>}
+                    {e.entityId && (
+                      <span className="ms-2 text-[12px] text-muted" dir="ltr" title={e.entityId}>
+                        {/^[0-9a-f-]{36}$/.test(e.entityId) ? e.entityId.slice(0, 8) : e.entityId}
+                      </span>
+                    )}
                   </p>
                   <dl className="mt-1.5 grid gap-0.5 text-[13px]" dir="ltr">
                     {changes(e).map((c) => (

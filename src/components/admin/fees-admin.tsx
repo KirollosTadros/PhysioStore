@@ -79,7 +79,7 @@ function FeeRow({ g }: { g: AdminGovernorate }) {
 export function FeesAdmin({ governorates }: { governorates: AdminGovernorate[] }) {
   const t = useTranslations("admin.fees");
   return (
-    <div className="overflow-x-auto rounded-[14px] border border-border bg-surface">
+    <div className="relative overflow-x-auto rounded-[14px] border border-border bg-surface">
       <table className="w-full min-w-[560px] text-[14px]">
         <thead className="border-b border-border bg-background/60 text-[13px] text-muted">
           <tr>

@@ -57,7 +57,7 @@ export default async function AdminOrdersPage({ params, searchParams }: PageProp
       <AdminPageHeader title={t("title")} />
       <AdminBody>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <nav aria-label={t("title")} className="-mx-1 overflow-x-auto px-1">
+          <nav aria-label={t("title")} className="-mx-1 relative overflow-x-auto px-1">
             <ul className="flex w-max gap-1 rounded-full border border-border bg-surface p-1">
               {ORDER_TABS.map((k) => (
                 <li key={k}>

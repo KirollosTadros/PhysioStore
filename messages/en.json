@@ -796,7 +796,20 @@
       "all": "All",
       "system": "System",
       "before": "Before",
-      "after": "After"
+      "after": "After",
+      "entities": {
+        "order": "Orders",
+        "quote": "Quotes",
+        "product": "Products",
+        "provider": "Providers",
+        "governorate": "Delivery fees",
+        "setting": "Settings",
+        "category": "Categories",
+        "brand": "Brands",
+        "profile": "Users",
+        "role": "Roles",
+        "user": "Users"
+      }
     }
   },
   "checkout": {

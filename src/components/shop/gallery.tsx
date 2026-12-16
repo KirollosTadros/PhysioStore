@@ -21,7 +21,7 @@ export function Gallery({ images, name }: { images: { path: string; alt: string 
     <div>
       <div
         ref={track}
-        className="flex snap-x snap-mandatory overflow-x-auto rounded-[14px] border border-border bg-[#F3F6FA] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory relative overflow-x-auto rounded-[14px] border border-border bg-[#F3F6FA] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onScroll={(e) => {
           const el = e.currentTarget;
           const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);

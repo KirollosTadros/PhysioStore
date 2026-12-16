@@ -55,7 +55,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
       header={
         <ListingHeader rtl={ar} label={tp("breadcrumb")} crumbs={crumbs} title={nameOf(category)} intro={(ar ? category.descriptionAr : category.descriptionEn) ?? undefined}>
           {top.children.length > 0 && (
-            <nav aria-label={t("subcategories", { name: nameOf(top) })} className="-mx-4 mt-5 overflow-x-auto px-4 md:mx-0 md:px-0">
+            <nav aria-label={t("subcategories", { name: nameOf(top) })} className="-mx-4 mt-5 relative overflow-x-auto px-4 md:mx-0 md:px-0">
               <ul className="flex w-max gap-2 md:w-auto md:flex-wrap">
                 {[top, ...top.children].map((c) => {
                   const current = c.slug === category.slug;
