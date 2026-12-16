@@ -36,7 +36,7 @@ export function Gallery({ images, name }: { images: { path: string; alt: string 
               src={imageUrl(img.path)}
               alt={img.alt}
               fill
-              priority={i === 0}
+              preload={i === 0}
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
               unoptimized={img.path.endsWith(".svg")}

@@ -8,6 +8,7 @@ import { Gallery } from "@/components/shop/gallery";
 import { ProductPurchasePanel } from "@/components/shop/add-to-request";
 import { ProductCard } from "@/components/shop/product-card";
 import { PriceRange } from "@/components/shop/price";
+import { RichText } from "@/components/shop/rich-text";
 import { whatsappHref, WhatsAppIcon } from "@/components/shop/whatsapp";
 import { getCategoryTree, getProductBySlug, getSimilarProducts } from "@/lib/server/catalog";
 import { formatPriceRange } from "@/lib/money";
@@ -167,7 +168,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
 
           <div className="mt-8 divide-y divide-border border-y border-border">
             <Section title={t("description")} open>
-              <div className="space-y-3 whitespace-pre-line text-[16px] text-ink/90">{ar ? product.descriptionAr : product.descriptionEn}</div>
+              <RichText className="text-[16px] text-ink/90" text={ar ? product.descriptionAr : product.descriptionEn} />
             </Section>
             {product.specs.length > 0 && (
               <Section title={t("specifications")} open>

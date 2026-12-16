@@ -19,7 +19,7 @@ export function ProductCard({ product, locale, priority = false }: { product: Pr
             fill
             sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
             className="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-            priority={priority}
+            loading={priority ? "eager" : undefined}
             unoptimized={product.image?.path?.endsWith(".svg")}
           />
         </div>

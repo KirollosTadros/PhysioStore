@@ -4,12 +4,16 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const supabaseUrl = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321");
+// Local Supabase serves uploads from 127.0.0.1, which the image optimizer refuses by default.
+// Allowed only when Supabase itself is local; a hosted project keeps the default protection.
+const localSupabase = ["127.0.0.1", "localhost"].includes(supabaseUrl.hostname);
 
 const nextConfig: NextConfig = {
   // Decision: classic dynamic rendering. Auth reads cookies on most pages, and
   // Cache Components would require restructuring every page around Suspense.
   cacheComponents: false,
   images: {
+    dangerouslyAllowLocalIP: localSupabase,
     remotePatterns: [
       {
         protocol: supabaseUrl.protocol.replace(":", "") as "http" | "https",

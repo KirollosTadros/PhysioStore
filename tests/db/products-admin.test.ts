@@ -22,7 +22,7 @@ const complete = (over: Record<string, unknown> = {}) => ({
   categoryIds: [catId],
   bodyPartIds: [partId],
   brandId,
-  images: [{ path: "/samples/kinetra-duo-tens.svg", altEn: "Front" }],
+  images: [{ path: "/samples/kinetra-duo-tens-ems.svg", altEn: "Front" }],
   specs: [{ labelAr: "الوزن", labelEn: "Weight", valueAr: "1 كجم", valueEn: "1 kg" }],
   ...over,
 });
@@ -83,10 +83,10 @@ describe("saving products", () => {
   it("keeps a published product valid: replacing categories and images in one save works, removing all fails", async () => {
     const { data } = await save(admin, null, complete({ status: "published" }));
     const [{ id: other }] = await sql<{ id: string }>("select id from public.categories where slug = 'interferential'");
-    const swap = await save(admin, data.id, complete({ categoryIds: [other], images: [{ path: "/samples/medora-if4.svg" }] }));
+    const swap = await save(admin, data.id, complete({ categoryIds: [other], images: [{ path: "/samples/medora-if4-interferential.svg" }] }));
     expect(swap.error).toBeNull();
     const imgs = await sql<{ path: string }>("select path from public.product_images where product_id = $1", [data.id]);
-    expect(imgs.map((i) => i.path)).toEqual(["/samples/medora-if4.svg"]);
+    expect(imgs.map((i) => i.path)).toEqual(["/samples/medora-if4-interferential.svg"]);
     const empty = await save(admin, data.id, complete({ categoryIds: [], images: [] }));
     expect(empty.error?.message).toBe("PRODUCT_INCOMPLETE");
     // Unpublishing in the same save is allowed.
@@ -95,10 +95,10 @@ describe("saving products", () => {
   });
 
   it("orders images by the list order (first is the main image)", async () => {
-    const { data } = await save(admin, null, complete({ images: [{ path: "/samples/b.svg" }, { path: "/samples/a.svg" }] }));
-    await save(admin, data.id, complete({ images: [{ path: "/samples/a.svg" }, { path: "/samples/b.svg" }] }));
+    const { data } = await save(admin, null, complete({ images: [{ path: "/samples/kinetra-sonohome-portable.svg" }, { path: "/samples/lumora-hil-12-laser.svg" }] }));
+    await save(admin, data.id, complete({ images: [{ path: "/samples/lumora-hil-12-laser.svg" }, { path: "/samples/kinetra-sonohome-portable.svg" }] }));
     const rows = await sql<{ path: string }>("select path from public.product_images where product_id = $1 order by sort_order", [data.id]);
-    expect(rows.map((r) => r.path)).toEqual(["/samples/a.svg", "/samples/b.svg"]);
+    expect(rows.map((r) => r.path)).toEqual(["/samples/lumora-hil-12-laser.svg", "/samples/kinetra-sonohome-portable.svg"]);
   });
 
   it("stores provider and cost privately (never visible to customers)", async () => {
