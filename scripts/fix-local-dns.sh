@@ -7,5 +7,7 @@
 set -e
 C=supabase_kong_physio-store
 docker exec -u 0 "$C" sh -c "grep -v '^search ' /etc/resolv.conf > /tmp/r && cat /tmp/r > /etc/resolv.conf"
-docker exec "$C" kong reload >/dev/null 2>&1 || true
+# Reload with the CLI's own nginx template: a plain `kong reload` drops the
+# server on port 8088 that serves the custom auth email templates.
+docker exec "$C" kong reload --nginx-conf /home/kong/custom_nginx.template >/dev/null
 echo "Removed DNS search domain in $C"

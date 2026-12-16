@@ -43,11 +43,11 @@ Everything below runs locally and is covered by the tests listed in the next sec
 |---|---|
 | `npm run lint` | clean |
 | `npm run typecheck` | clean |
-| `npm test` (Vitest: unit, database/RLS, API) | **11 files, 153 tests passed** |
-| `npm run test:e2e` (Playwright) | **4 of 4 passed** |
+| `npm test` (Vitest: unit, database/RLS, API) | **12 files, 160 tests passed** |
+| `npm run test:e2e` (Playwright) | **7 of 7 passed** |
 | `npm run build` | succeeded |
 
-The four Playwright specs:
+The Playwright specs:
 1. `customer-journey`: a new customer in Arabic at 360 px goes registration → email verification → profile → order request, and the emails are queued.
 2. `guest-cart-sign-in`: the guest cart is kept after sign-in (English, 768 px).
 3. `admin-product`: an admin creates, previews and publishes a product, and customers find it in both languages.
@@ -55,16 +55,20 @@ The four Playwright specs:
    - The admin prices one item and offers a substitute for the other.
    - The customer, in Arabic on a phone, sees no provider or cost and accepts.
    - The admin moves the order to delivered and records the cash.
+5. `arabic-digits` (3 tests): 29 Arabic pages (shop, account, admin) show no Western digits outside identifiers (D9).
 
 All 14 acceptance tests in section 13 are referenced by at least one test; the exceptions are noted above (1 used email instead of Google, 14 partly). No test was weakened. Two test mistakes were fixed (a wrong product slug and an over-broad text check). One real bug the tests found was fixed: history events from one transaction could appear out of order (D30).
+
+## Client decisions since the report
+
+- Quote expiry 48 hours: confirmed (D10).
+- Arabic pages use Arabic digits (D9): done, including emails, inputs and search.
 
 ## Decisions to review
 
 All 37 are in `DECISIONS.md`. These most need your eye:
 - **D29 Brand colours**: navy `#1D4E89`, deep navy, gold accent.
 - **D34 Cancelling**: after acceptance, only admins can cancel.
-- **D10 Quote expiry**: 48 hours by default.
-- **D9 Digits**: Western digits in both languages.
 - **D33 Settings page**: only settings the system uses. WhatsApp is an env value and staff two-factor cannot be turned off.
 - **D23 Auth emails**: Arabic body unless the user registered in English; the subject is bilingual.
 - **D27 Duplicate requests**: handled with an idempotency key per request.
@@ -73,10 +77,10 @@ All 37 are in `DECISIONS.md`. These most need your eye:
 
 See `BLOCKERS.md`.
 - **B1**: no Supabase or hosting tokens, so no cloud project and no preview.
-- **B2**: the disk is almost full (about 0.5 GB free). `docker image prune` and `npm cache clean --force` will free space.
+- **B2**: the disk is almost full (about 0.5 GB free). It filled up once and crashed the local database (it recovered by itself). The dev server's cache in `.next/dev` grows to about 800 MB; delete it while the dev server is stopped. `docker image prune` and `npm cache clean --force` will free space.
 - **B3**: the `gh` token lacks the `workflow` scope. Run `gh auth refresh -s workflow`, then move the CI file into `.github/workflows/`.
 
-**Local note.** This machine's network adds a DNS search domain that never answers. That made the local Supabase gateway wait 4 s on many requests, so tests were slow and flaky. `scripts/fix-local-dns.sh` fixes it inside the local container. Run it again after `npx supabase start` (D37). It does not affect hosted Supabase.
+**Local note.** This machine's network adds a DNS search domain that never answers. That made the local Supabase gateway wait 4 s on many requests, so tests were slow and flaky. `scripts/fix-local-dns.sh` fixes it inside the local container (and keeps the auth email templates served). Run it again after `npx supabase start` (D37). It does not affect hosted Supabase.
 
 ## Resources created
 
@@ -110,6 +114,7 @@ Screenshots are in `screenshots/` (git-ignored, local only). Each round covers 3
 | `m3-r1..r5`, `m3-admin-r1..r5` | Catalogue pages; product admin |
 | `m4-r1..r3` | Cart, checkout, account, orders |
 | `theme-r1..r2` | The navy theme across the site |
+| `digits-r1` | Main pages after the switch to Arabic digits (360 and 1440 px) |
 | `m5-r1..r4` | Admin dashboard, orders, order and quote editor (including a substitute), providers, delivery fees, users, settings, audit log |
 
 Screenshot fixes in the last round:

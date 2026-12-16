@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, BadgeCheck, Banknote, Clock3, ShieldCheck } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buttonClasses } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { whatsappHref, WhatsAppIcon } from "@/components/shop/whatsapp";
 import { getBodyParts, getCategoryCounts, getCategoryTree, getFeaturedProducts, getProductBySlug } from "@/lib/server/catalog";
 import { formatPrice, formatPriceRange } from "@/lib/money";
 import { imageUrl } from "@/lib/images";
+import { formatNumber } from "@/lib/digits";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale: l } = await params;
@@ -194,7 +196,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {[1, 2, 3].map((n) => (
                 <li key={n} className="relative">
                   <span className="relative grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-primary-deep text-[18px] font-semibold tabular-nums">
-                    {n}
+                    {formatNumber(n, locale)}
                   </span>
                   <h3 className="mt-4 text-[18px] font-semibold">{t(`step${n}Title` as "step1Title")}</h3>
                   <p className="mt-2 text-[15px] text-white/85">{t(`step${n}Body` as "step1Body")}</p>

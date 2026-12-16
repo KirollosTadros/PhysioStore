@@ -1,7 +1,8 @@
 "use client";
 import { useId, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, Trash2, TriangleAlert } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { imageUrl } from "@/lib/images";
 import { inputClasses } from "@/components/ui/field";

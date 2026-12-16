@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import { ClipboardList, Info, PackageX, ShoppingBag, Trash2 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buttonClasses } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { useCartProducts, type ResolvedLine } from "@/lib/cart/use-cart-products
 import { formatPriceRange } from "@/lib/money";
 import { imageUrl } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export function CartView({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("cart");
@@ -121,7 +123,7 @@ export function CartView({ signedIn }: { signedIn: boolean }) {
           <ol className="mt-3 space-y-3">
             {(["step1", "step2", "step3"] as const).map((s, i) => (
               <li key={s} className="flex gap-3 text-[15px]">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-[14px] font-semibold text-white">{i + 1}</span>
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary text-[14px] font-semibold text-white">{formatNumber(i + 1, locale)}</span>
                 <span className="pt-0.5">{t(s)}</span>
               </li>
             ))}

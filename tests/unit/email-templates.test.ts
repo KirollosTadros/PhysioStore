@@ -32,9 +32,10 @@ describe("email templates (section 5)", () => {
     expect(ar.html).toContain('dir="rtl"');
     expect(ar.subject).toMatch(/[؀-ۿ]/);
     expect(ar.html).toContain("https://shop.example/ar/account/orders/");
-    expect(ar.text).toContain("6,500 ج.م");
-    // Digits 0–9 in Arabic too, like the site.
-    expect(ar.text).not.toMatch(/[\u0660-\u0669]/);
+    // D9: Arabic emails use Arabic-Indic digits, like the site; order numbers stay as they are.
+    expect(ar.text).toContain("٦٬٥٠٠ ج.م");
+    expect(ar.subject).toContain("PS-1234");
+    expect(ar.text.replace(/PS-\d+|https?:\S+/g, "")).not.toMatch(/[0-9]/);
     const en = renderEmail("quote_sent", "en", data, "https://shop.example");
     expect(en.html).toContain("/en/account/orders/");
     expect(en.text).toContain("EGP 6,500");

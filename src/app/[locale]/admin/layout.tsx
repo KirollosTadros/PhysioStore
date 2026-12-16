@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink, LogOut } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { AdminMobileNav, AdminSidebarNav } from "@/components/admin/admin-nav";

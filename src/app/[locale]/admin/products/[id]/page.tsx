@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Forbidden } from "@/components/admin/admin-page-header";
 import { ProductEditor } from "@/components/admin/product-editor/editor";
 import { requireAdminPage } from "@/lib/server/admin-page";

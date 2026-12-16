@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { SelectField, TextField } from "@/components/ui/field";
 import type { Governorate } from "@/lib/types";
 

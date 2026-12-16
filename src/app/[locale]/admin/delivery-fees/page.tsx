@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { AdminBody, AdminPageHeader, Forbidden } from "@/components/admin/admin-page-header";
 import { FeesAdmin } from "@/components/admin/fees-admin";
 import { requireAdminPage } from "@/lib/server/admin-page";

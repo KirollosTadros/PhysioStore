@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { Search } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { useRouter } from "@/i18n/navigation";
 import { formatPriceRange } from "@/lib/money";
 import { imageUrl } from "@/lib/images";

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { Menu, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { Category } from "@/lib/types";
 import { whatsappHref, WhatsAppIcon } from "@/components/shop/whatsapp";

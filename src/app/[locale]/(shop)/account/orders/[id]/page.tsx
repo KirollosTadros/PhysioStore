@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { AlertTriangle, ChevronLeft, ChevronRight, Clock3, MapPin, MessageSquareText, Phone, Truck, CircleCheck, CircleX, PackageCheck } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";
@@ -18,6 +19,7 @@ import { formatEgyptianMobile } from "@/lib/phone";
 import { imageUrl } from "@/lib/images";
 import type { OrderView, QuoteItemView } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export const metadata = { robots: { index: false } };
 
@@ -200,7 +202,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{name(i)}</p>
                       <p className="text-[14px] text-muted">
-                        {i.quantity} × {formatPriceRange(i.priceMin, i.priceMax, locale)}
+                        {formatNumber(i.quantity, locale)} × {formatPriceRange(i.priceMin, i.priceMax, locale)}
                       </p>
                     </div>
                   </li>
@@ -320,7 +322,7 @@ function QuoteLine({
         {item.isAvailable && item.unitPrice != null ? (
           <>
             <p className="mt-0.5 text-[15px] tabular-nums text-ink/85">
-              {item.quantity} × {formatPrice(item.unitPrice, locale)}
+              {formatNumber(item.quantity, locale)} × {formatPrice(item.unitPrice, locale)}
             </p>
             {hasEstimate && (
               <div className="mt-3 max-w-[420px]">

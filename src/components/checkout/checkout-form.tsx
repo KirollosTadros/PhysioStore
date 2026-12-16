@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CircleCheck, MapPin, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { formatPrice, formatPriceRange } from "@/lib/money";
 import { imageUrl } from "@/lib/images";
 import type { Governorate } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export interface CheckoutAddress {
   id: string;
@@ -263,7 +265,7 @@ export function CheckoutForm({ addresses: initialAddresses, governorates }: { ad
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 text-[14px] font-semibold leading-snug text-ink">{locale === "ar" ? product!.nameAr : product!.nameEn}</span>
                     <span className="mt-0.5 block text-[13px] text-muted">
-                      × {line.quantity} · <span dir="ltr">{formatPriceRange(product!.priceMin * line.quantity, product!.priceMax * line.quantity, locale)}</span>
+                      × {formatNumber(line.quantity, locale)} · <span dir="ltr">{formatPriceRange(product!.priceMin * line.quantity, product!.priceMax * line.quantity, locale)}</span>
                     </span>
                   </span>
                 </li>

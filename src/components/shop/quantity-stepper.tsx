@@ -1,6 +1,8 @@
 "use client";
 import { Minus, Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
+import { formatNumber, westernDigits } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
 export function QuantityStepper({
@@ -19,6 +21,7 @@ export function QuantityStepper({
   label?: string;
 }) {
   const t = useTranslations("product");
+  const locale = useLocale();
   const btn = cn(
     "grid place-items-center text-ink transition-colors hover:bg-primary-tint disabled:opacity-40 disabled:hover:bg-transparent",
     size === "md" ? "h-11 w-11" : "h-9 w-9",
@@ -29,15 +32,14 @@ export function QuantityStepper({
         <Minus className="h-4 w-4" aria-hidden="true" />
       </button>
       <input
-        type="number"
+        type="text"
         inputMode="numeric"
-        min={min}
-        max={max}
-        value={value}
+        value={formatNumber(value, locale)}
         aria-label={label ?? t("quantity")}
         onChange={(e) => {
-          const n = Number(e.target.value);
-          if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, Math.round(n))));
+          // Accepts Western or Arabic-Indic digits (D9).
+          const digits = westernDigits(e.target.value).replace(/\D/g, "");
+          if (digits) onChange(Math.min(max, Math.max(min, Number(digits))));
         }}
         className={cn(
           "w-12 border-x border-border bg-transparent text-center font-semibold tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",

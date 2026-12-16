@@ -2,11 +2,13 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { inputClasses } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 /* -------------------------------------------------------------------------- */
 /* Navigation context: one transition for filters, sort and chips, so the     */
@@ -158,6 +160,7 @@ export function FilterPanel({
 }) {
   const t = useTranslations("listing");
   const tc = useTranslations("common");
+  const locale = useLocale();
   const { update, pending } = useListing();
   const [open, setOpen] = useState(false);
   const [priceError, setPriceError] = useState<string | null>(null);
@@ -245,7 +248,7 @@ export function FilterPanel({
       >
         <SlidersHorizontal className="h-4 w-4 text-primary" aria-hidden="true" />
         {t("filters")}
-        {activeCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-[12px] text-white tabular-nums">{activeCount}</span>}
+        {activeCount > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1.5 text-[12px] text-white tabular-nums">{formatNumber(activeCount, locale)}</span>}
       </button>
 
       {open && <div className="fixed inset-0 z-40 bg-ink/40 lg:hidden" aria-hidden="true" onClick={close} />}

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Archive, Copy, ExternalLink, MoreVertical, RotateCcw } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link, useRouter } from "@/i18n/navigation";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { cn } from "@/lib/utils";

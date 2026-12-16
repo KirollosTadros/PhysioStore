@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { TextField, FormAlert } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
+import { westernDigits } from "@/lib/digits";
 
 type Mode = { kind: "loading" } | { kind: "verify"; factorId: string } | { kind: "enroll"; factorId: string; qr: string; secret: string };
 
@@ -62,7 +63,7 @@ export function MfaForm({ next }: { next: string }) {
         maxLength={6}
         required
         value={code}
-        onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+        onChange={(e) => setCode(westernDigits(e.target.value).replace(/\D/g, ""))}
         dir="ltr"
         className="text-center text-[22px] tracking-[0.3em]"
         disabled={mode.kind === "loading"}

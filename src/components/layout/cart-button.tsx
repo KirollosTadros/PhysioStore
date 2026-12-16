@@ -1,12 +1,15 @@
 "use client";
 import { ClipboardList } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link } from "@/i18n/navigation";
 import { useCartCount } from "@/lib/cart/store";
+import { formatNumber } from "@/lib/digits";
 
 export function CartButton() {
   const t = useTranslations("common");
   const count = useCartCount();
+  const locale = useLocale();
   return (
     <Link
       href="/cart"
@@ -20,7 +23,7 @@ export function CartButton() {
           aria-hidden="true"
           className="grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[12px] font-bold tabular-nums text-primary-deep"
         >
-          {count}
+          {formatNumber(count, locale)}
         </span>
       )}
     </Link>

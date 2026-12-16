@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { BadgeCheck, ClipboardList, Truck } from "lucide-react";
 
 export async function AuthShell({ title, lead, children }: { title: string; lead?: string; children: React.ReactNode }) {

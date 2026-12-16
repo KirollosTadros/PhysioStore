@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, Loader2, Lock, Plus, RotateCcw, Trash2 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Badge, PRODUCT_STATUS_TONE } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { cn } from "@/lib/utils";
 import type { AdminProduct, EditorOptions, ProductStatus } from "@/lib/server/admin-products";
 import { ImageManager, imageFromPath, type ImageItem } from "./image-manager";
 import { ProductPreview } from "./preview";
+import { westernDigits } from "@/lib/digits";
 
 interface Spec {
   key: string;
@@ -93,7 +95,7 @@ function initialState(p: AdminProduct | null): FormState {
 }
 
 function payloadOf(f: FormState, images: ImageItem[]) {
-  const int = (v: string) => (v.trim() === "" ? null : Number(v));
+  const int = (v: string) => (v.trim() === "" ? null : Number(westernDigits(v).trim()));
   return {
     nameAr: f.nameAr,
     nameEn: f.nameEn,
@@ -509,7 +511,7 @@ export function ProductEditor({ product, options, notice }: { product: AdminProd
               )}
               {payload.priceMin != null && payload.priceMax != null && (
                 <p className="mt-3 border-t border-border pt-3 text-[14px] text-muted tabular-nums">
-                  {payload.priceMin === payload.priceMax ? `≈ ${formatAmount(payload.priceMin)}` : `${formatAmount(payload.priceMin)} – ${formatAmount(payload.priceMax)}`} {ar ? "ج.م" : "EGP"}
+                  {payload.priceMin === payload.priceMax ? `≈ ${formatAmount(payload.priceMin, ar ? "ar" : "en")}` : `${formatAmount(payload.priceMin, ar ? "ar" : "en")} – ${formatAmount(payload.priceMax, ar ? "ar" : "en")}`} {ar ? "ج.م" : "EGP"}
                 </p>
               )}
             </section>

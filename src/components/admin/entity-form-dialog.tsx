@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState, type ReactNode } from "react";
 import { Loader2, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { inputClasses } from "@/components/ui/field";

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Eye, Info, ShieldCheck, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { RichText } from "@/components/shop/rich-text";
 import { Button } from "@/components/ui/button";
 import { formatPriceRange } from "@/lib/money";

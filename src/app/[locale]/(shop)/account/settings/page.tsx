@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { KeyRound } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";

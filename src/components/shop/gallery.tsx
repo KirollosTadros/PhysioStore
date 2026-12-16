@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { imageUrl } from "@/lib/images";
 import { cn } from "@/lib/utils";
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import type { Locale } from "@/i18n/routing";
 import { SearchBox } from "@/components/layout/search-box";
 import { ListingHeader } from "@/components/shop/listing/listing-header";

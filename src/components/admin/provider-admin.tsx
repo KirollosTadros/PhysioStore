@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Lock, Pencil, Phone, Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { EntityFormDialog, type FieldDef } from "./entity-form-dialog";
 import { Saved } from "./taxonomy-admin";

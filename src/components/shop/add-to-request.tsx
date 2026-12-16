@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { cart } from "@/lib/cart/store";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/button";

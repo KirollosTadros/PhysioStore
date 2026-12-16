@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";
 import { getMe, listAddresses } from "@/lib/server/account";

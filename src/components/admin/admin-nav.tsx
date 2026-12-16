@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { BarChart3, ClipboardList, FolderTree, Package, ScrollText, Settings, Tags, Truck, Users, Warehouse, Menu, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 

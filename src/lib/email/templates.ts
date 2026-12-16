@@ -1,4 +1,5 @@
 import { formatPrice, formatPriceRange } from "@/lib/money";
+import { arabicDigits, formatNumber } from "@/lib/digits";
 
 /**
  * Email templates (section 5). Each customer email is written in the
@@ -69,7 +70,7 @@ interface Copy {
 
 function dateTime(iso: string | undefined, lang: Lang) {
   if (!iso) return "";
-  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" }).format(new Date(iso));
 }
 
 function copyFor(type: EmailType, lang: Lang, d: EmailData, site: string): Copy {
@@ -132,6 +133,14 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export function renderEmail(type: EmailType, language: Lang, data: EmailData, siteUrl: string): RenderedEmail {
   const lang: Lang = type.endsWith("_staff") ? "en" : language;
   const c = copyFor(type, lang, data, siteUrl.replace(/\/$/, ""));
+  if (lang === "ar") {
+    // D9: Arabic-Indic digits in our own text. A reason typed by staff stays as typed.
+    const typed = data.reason?.trim();
+    c.subject = arabicDigits(c.subject);
+    c.heading = arabicDigits(c.heading);
+    c.body = c.body.map((para) => (typed && para.includes(typed) ? para : arabicDigits(para)));
+  }
+  const qty = (n: number) => formatNumber(n, lang);
   const dir = lang === "ar" ? "rtl" : "ltr";
   const align = lang === "ar" ? "right" : "left";
   const brand = lang === "ar" ? "فيزيو ستور" : "PhysioStore";
@@ -143,7 +152,7 @@ export function renderEmail(type: EmailType, language: Lang, data: EmailData, si
 
   const rows = items
     .map(
-      (i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:15px;color:#0f1c2e">${esc(lang === "ar" ? i.nameAr : i.nameEn)} × ${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:14px;color:#56627a;text-align:${lang === "ar" ? "left" : "right"};white-space:nowrap">${esc(formatPriceRange(i.priceMin * i.quantity, i.priceMax * i.quantity, lang))}</td></tr>`,
+      (i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:15px;color:#0f1c2e">${esc(lang === "ar" ? i.nameAr : i.nameEn)} × ${qty(i.quantity)}</td><td style="padding:8px 0;border-bottom:1px solid #e3e8ef;font-size:14px;color:#56627a;text-align:${lang === "ar" ? "left" : "right"};white-space:nowrap">${esc(formatPriceRange(i.priceMin * i.quantity, i.priceMax * i.quantity, lang))}</td></tr>`,
     )
     .join("");
 
@@ -168,7 +177,7 @@ ${c.link ? `<p style="margin:20px 0 4px"><a href="${esc(c.link)}" style="display
     c.heading,
     "",
     ...c.body,
-    ...(items.length ? ["", ...items.map((i) => `- ${lang === "ar" ? i.nameAr : i.nameEn} × ${i.quantity}`)] : []),
+    ...(items.length ? ["", ...items.map((i) => `- ${lang === "ar" ? i.nameAr : i.nameEn} × ${qty(i.quantity)}`)] : []),
     ...(estimate ? ["", `${estimateLabel}: ${estimate}`] : []),
     ...(total ? ["", `${totalLabel}: ${total}`] : []),
     ...(c.link ? ["", `${c.cta}: ${c.link}`] : []),

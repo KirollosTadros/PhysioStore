@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { buttonClasses } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/field";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Search, ShieldCheck, ShieldOff } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { AdminBody, AdminPageHeader, Forbidden } from "@/components/admin/admin-page-header";
@@ -13,6 +14,7 @@ import { searchParamsToObject } from "@/lib/server/product-query";
 import { formatDate } from "@/lib/dates";
 import { formatEgyptianMobile } from "@/lib/phone";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin/users">): Promise<Metadata> {
   const { locale } = await params;
@@ -88,7 +90,7 @@ export default async function AdminUsersPage({ params, searchParams }: PageProps
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
                     <span>{t("joined")}: {formatDate(u.createdAt, locale)}</span>
-                    <span>{t("orders")}: {u.orderCount}</span>
+                    <span>{t("orders")}: {formatNumber(u.orderCount, locale)}</span>
                     {u.role !== "customer" && (
                       <span className={cn("inline-flex items-center gap-1", u.hasMfa ? "text-success-fg" : "text-danger-fg")}>
                         {u.hasMfa ? <ShieldCheck className="h-4 w-4" aria-hidden="true" /> : <ShieldOff className="h-4 w-4" aria-hidden="true" />}

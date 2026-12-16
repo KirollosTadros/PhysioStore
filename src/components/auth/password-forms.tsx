@@ -1,7 +1,8 @@
 "use client";
 import { useRouter } from "@/i18n/navigation";
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Link } from "@/i18n/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { TextField, FormAlert } from "@/components/ui/field";

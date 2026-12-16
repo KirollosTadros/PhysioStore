@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FormAlert, TextField } from "@/components/ui/field";
 import { api } from "@/components/account/api";
+import { westernDigits } from "@/lib/digits";
 import type { StoreSettings } from "@/lib/server/admin-ops";
 
 export function SettingsForm({ initial, whatsappNumber }: { initial: StoreSettings; whatsappNumber: string }) {
@@ -42,7 +43,7 @@ export function SettingsForm({ initial, whatsappNumber }: { initial: StoreSettin
   const num = (k: "quoteDefaultHours") => ({
     value: v[k],
     inputMode: "numeric" as const,
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: e.target.value }),
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: westernDigits(e.target.value) }),
     error: errors[k],
   });
 

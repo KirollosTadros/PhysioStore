@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { AdminBody, AdminPageHeader, Forbidden } from "@/components/admin/admin-page-header";
@@ -93,7 +94,7 @@ export default async function AuditLogPage({ params, searchParams }: PageProps<"
                     {changes(e).map((c) => (
                       <div key={c.key} className="flex flex-wrap gap-x-2">
                         <dt className="font-semibold text-muted">{c.key}:</dt>
-                        <dd className="min-w-0 break-all text-ink">
+                        <dd className="min-w-0 break-all text-ink" data-raw="" dir="ltr">
                           {c.before !== null && c.after !== null ? (
                             <>
                               <span className="text-danger-fg line-through decoration-1">{c.before}</span> → <span className="text-success-fg">{c.after}</span>

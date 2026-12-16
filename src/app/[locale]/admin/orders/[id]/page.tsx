@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight, Lock, MapPin, MessageSquareText, Phone } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { AdminBody, AdminPageHeader } from "@/components/admin/admin-page-header";
@@ -19,6 +20,7 @@ import { formatDateTime } from "@/lib/dates";
 import { formatEgyptianMobile } from "@/lib/phone";
 import { imageUrl } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -98,7 +100,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/[locale]/ad
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-ink">
-                      {name(i)} <span className="font-normal text-muted">× {i.quantity}</span>
+                      {name(i)} <span className="font-normal text-muted">× {formatNumber(i.quantity, locale)}</span>
                     </p>
                     <p className="text-[13px] text-muted">
                       {t("estimate")}: {formatPriceRange(i.priceMin, i.priceMax, locale)} {t("each")}
@@ -162,7 +164,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/[locale]/ad
                       {q.items.map((i) => (
                         <li key={i.id} className="py-2">
                           <p className="text-ink">
-                            {name(i)} × {i.quantity}
+                            {name(i)} × {formatNumber(i.quantity, locale)}
                             {i.isSubstitute && <span className="ms-1 text-primary">({t("substitute")})</span>}
                           </p>
                           <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-muted">
@@ -190,7 +192,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/[locale]/ad
                           {q.items.map((i) => (
                             <tr key={i.id}>
                               <td className="py-1.5 text-ink">
-                                {name(i)} × {i.quantity}
+                                {name(i)} × {formatNumber(i.quantity, locale)}
                                 {i.isSubstitute && <span className="ms-1 text-primary">({t("substitute")})</span>}
                               </td>
                               <td className="py-1.5 text-end tabular-nums">{i.isAvailable && i.unitPrice != null ? formatPrice(i.unitPrice, locale) : <span className="text-danger-fg">{t("unavailableItem")}</span>}</td>

@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, History, Plus, Search, Send, X } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FormAlert, inputClasses } from "@/components/ui/field";
@@ -10,6 +11,7 @@ import { api } from "@/components/account/api";
 import { formatPrice, formatPriceRange, parseEgpToPiasters, formatAmount } from "@/lib/money";
 import type { StaffOrderDetail } from "@/lib/server/admin-orders";
 import { cn } from "@/lib/utils";
+import { formatNumber, westernDigits } from "@/lib/digits";
 
 interface Line {
   orderItemId: string;
@@ -276,7 +278,7 @@ export function QuoteEditor({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-semibold text-ink">
-                    {locale === "ar" ? item.nameAr : item.nameEn} <span className="text-muted">× {item.quantity}</span>
+                    {locale === "ar" ? item.nameAr : item.nameEn} <span className="text-muted">× {formatNumber(item.quantity, locale)}</span>
                   </p>
                   <p className="mt-1 text-[13px] text-muted">
                     {t("estimate")}: <span className="font-semibold text-ink">{formatPriceRange(item.priceMin, item.priceMax, locale)}</span> {t("each")}
@@ -329,7 +331,7 @@ export function QuoteEditor({
                     <div className="min-w-0">
                       <p className="text-[12px] font-semibold uppercase tracking-wide text-primary">{t("alternative")}</p>
                       <p className="font-semibold text-ink">
-                        {locale === "ar" ? subs[item.id].product.nameAr : subs[item.id].product.nameEn} <span className="text-muted">× {subs[item.id].quantity}</span>
+                        {locale === "ar" ? subs[item.id].product.nameAr : subs[item.id].product.nameEn} <span className="text-muted">× {formatNumber(subs[item.id].quantity, locale)}</span>
                       </p>
                       <p className="mt-0.5 text-[13px] text-muted">
                         {t("estimate")}: {formatPriceRange(subs[item.id].product.priceMin, subs[item.id].product.priceMax, locale)} {t("each")}
@@ -423,7 +425,7 @@ export function QuoteEditor({
         </label>
         <label className="block">
           <span className="mb-1 block text-[13px] font-semibold text-ink">{t("validFor")}</span>
-          <input inputMode="numeric" className={field} value={hours} onChange={(e) => setHours(e.target.value)} aria-invalid={!!errors.hours} />
+          <input inputMode="numeric" className={field} value={hours} onChange={(e) => setHours(westernDigits(e.target.value))} aria-invalid={!!errors.hours} />
           {errors.hours && <span className="mt-1 block text-[13px] font-medium text-danger-fg">{errors.hours}</span>}
         </label>
         <label className="block sm:col-span-2">

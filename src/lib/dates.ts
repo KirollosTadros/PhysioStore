@@ -1,14 +1,15 @@
 import type { Locale } from "@/i18n/routing";
+import { formatNumber } from "@/lib/digits";
 
-// Times are stored in UTC and shown in Cairo time, with digits 0–9 in both languages.
+// Times are stored in UTC and shown in Cairo time. Arabic uses Arabic-Indic digits (D9).
 const tz = "Africa/Cairo";
 
 function parts(iso: string, locale: Locale, opts: Intl.DateTimeFormatOptions) {
-  const loc = locale === "ar" ? "ar-EG-u-nu-latn" : "en-US";
+  const loc = locale === "ar" ? "ar-EG" : "en-US";
   return new Intl.DateTimeFormat(loc, { timeZone: tz, ...opts }).format(new Date(iso));
 }
 
-/** "18 Dec, 5:00 PM" / "18 ديسمبر، 5:00 م" */
+/** "18 Dec, 5:00 PM" / "١٨ ديسمبر، ٥:٠٠ م" */
 export function formatDateTime(iso: string, locale: Locale) {
   const day = parts(iso, locale, { day: "numeric" });
   const month = parts(iso, locale, { month: "short" });
@@ -16,7 +17,7 @@ export function formatDateTime(iso: string, locale: Locale) {
   return locale === "ar" ? `${day} ${month}، ${time}` : `${day} ${month}, ${time}`;
 }
 
-/** "18 Dec 2026" / "18 ديسمبر 2026" */
+/** "18 Dec 2026" / "١٨ ديسمبر ٢٠٢٦" */
 export function formatDate(iso: string, locale: Locale) {
   const day = parts(iso, locale, { day: "numeric" });
   const month = parts(iso, locale, { month: "short" });
@@ -32,9 +33,9 @@ export function hoursUntil(iso: string, now = Date.now()) {
 export function formatAge(iso: string, locale: Locale, now = Date.now()) {
   const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60e3));
   const ar = locale === "ar";
-  if (mins < 60) return ar ? `${mins} د` : `${mins} min`;
+  if (mins < 60) return ar ? `${formatNumber(mins, locale)} د` : `${mins} min`;
   const hours = Math.floor(mins / 60);
-  if (hours < 48) return ar ? `${hours} س` : `${hours} h`;
+  if (hours < 48) return ar ? `${formatNumber(hours, locale)} س` : `${hours} h`;
   const days = Math.floor(hours / 24);
-  return ar ? `${days} ي` : `${days} d`;
+  return ar ? `${formatNumber(days, locale)} ي` : `${days} d`;
 }

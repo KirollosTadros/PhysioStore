@@ -273,6 +273,8 @@ describe("search (SRC-1..4, acceptance 11)", () => {
     ["ultrasond", "medora-sonic-3-ultrasound"],
     ["SONIC-3", "medora-sonic-3-ultrasound"],
     ["kinetra", "kinetra-sonohome-portable"],
+    ["سونيك ٣", "medora-sonic-3-ultrasound"], // D9: Arabic-Indic digits typed in search
+    ["HIL ۱۲", "lumora-hil-12-laser"], // Persian keyboard digits
   ])("%s finds %s", async (q, slug) => {
     const { data } = await service.rpc("catalog_products", { p_q: q });
     expect(data.items.map((i: { slug: string }) => i.slug)).toContain(slug);

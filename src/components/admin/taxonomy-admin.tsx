@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { CheckCircle2, EyeOff, Pencil, Plus } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
+import { useTranslations } from "@/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EntityFormDialog, type FieldDef } from "./entity-form-dialog";

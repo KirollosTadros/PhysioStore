@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AlertTriangle, ArrowLeft, ArrowRight, CalendarPlus, ClipboardCheck, Clock3, Hourglass } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { AdminBody, AdminPageHeader } from "@/components/admin/admin-page-header";
@@ -10,6 +11,7 @@ import { getDashboard, listStaffOrders } from "@/lib/server/admin-orders";
 import { formatPriceRange } from "@/lib/money";
 import { formatAge } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admin">): Promise<Metadata> {
   const { locale } = await params;
@@ -60,7 +62,7 @@ export default async function AdminHome({ params }: PageProps<"/[locale]/admin">
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {t(key)}
                 </span>
-                <span className={cn("text-[32px] font-semibold leading-none tabular-nums", urgent ? "text-danger-fg" : "text-ink")}>{value}</span>
+                <span className={cn("text-[32px] font-semibold leading-none tabular-nums", urgent ? "text-danger-fg" : "text-ink")}>{formatNumber(value, locale)}</span>
               </Link>
             </li>
           ))}

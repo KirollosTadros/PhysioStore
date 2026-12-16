@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ChevronLeft, ChevronRight, ClipboardList } from "lucide-react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { getTranslations } from "@/i18n/translate-server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getSessionContext } from "@/lib/server/auth";
@@ -13,6 +14,7 @@ import { formatDate } from "@/lib/dates";
 import { imageUrl } from "@/lib/images";
 import type { OrderView } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { formatNumber } from "@/lib/digits";
 
 export const metadata = { robots: { index: false } };
 
@@ -90,7 +92,7 @@ function OrderRow({
         </span>
         {extra > 0 && (
           <span className="absolute -bottom-1.5 -end-1.5 grid h-7 min-w-7 place-items-center rounded-full border-2 border-surface bg-primary-deep px-1.5 text-[12px] font-bold text-white tabular-nums">
-            <bdi dir="ltr">+{extra}</bdi>
+            <bdi dir="ltr">+{formatNumber(extra, locale)}</bdi>
           </span>
         )}
       </span>
