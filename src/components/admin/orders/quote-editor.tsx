@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { AlertTriangle, History, Send } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { FormAlert, inputClasses } from "@/components/ui/field";
@@ -35,6 +35,7 @@ export function QuoteEditor({
   defaultHours: number;
 }) {
   const t = useTranslations("admin.quote");
+  const locale = useLocale() as "ar" | "en";
   const router = useRouter();
   const last = order.quotes[0];
   const [lines, setLines] = useState<Line[]>(() =>
@@ -63,10 +64,13 @@ export function QuoteEditor({
     let subtotal = 0;
     let cost = 0;
     let costKnown = true;
+    let pricesKnown = true;
     let above = 0;
     lines.forEach((l, i) => {
       if (!l.isAvailable) return;
-      const p = parseEgpToPiasters(l.unitPrice) ?? 0;
+      const parsed = parseEgpToPiasters(l.unitPrice);
+      if (!parsed) pricesKnown = false;
+      const p = parsed ?? 0;
       const item = order.items[i];
       subtotal += p * item.quantity;
       const c = parseEgpToPiasters(l.unitCost);
@@ -75,7 +79,7 @@ export function QuoteEditor({
       if (p > item.priceMax) above++;
     });
     const deliveryFee = parseEgpToPiasters(fee) ?? 0;
-    return { subtotal, deliveryFee, total: subtotal + deliveryFee, margin: costKnown ? subtotal - cost : null, above, anyAvailable: lines.some((l) => l.isAvailable) };
+    return { subtotal, deliveryFee, total: subtotal + deliveryFee, margin: costKnown && pricesKnown ? subtotal - cost : null, above, anyAvailable: lines.some((l) => l.isAvailable) };
   }, [lines, fee, order.items]);
 
   function validate() {
@@ -135,13 +139,10 @@ export function QuoteEditor({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-semibold text-ink">
-                    {item.nameEn} <span className="text-muted">× {item.quantity}</span>
-                  </p>
-                  <p className="text-[13px] text-muted" dir="rtl">
-                    {item.nameAr}
+                    {locale === "ar" ? item.nameAr : item.nameEn} <span className="text-muted">× {item.quantity}</span>
                   </p>
                   <p className="mt-1 text-[13px] text-muted">
-                    {t("estimate")}: <span className="font-semibold text-ink">{formatPriceRange(item.priceMin, item.priceMax, "en")}</span> {t("each")}
+                    {t("estimate")}: <span className="font-semibold text-ink">{formatPriceRange(item.priceMin, item.priceMax, locale)}</span> {t("each")}
                   </p>
                 </div>
                 <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[14px] font-semibold text-ink">
@@ -201,7 +202,7 @@ export function QuoteEditor({
                               {p.name}
                               {p.isPreferred && <span className="ms-1 text-[12px] font-semibold text-primary">★</span>}
                             </span>
-                            <span className="tabular-nums text-ink">{p.lastCost != null ? formatPrice(p.lastCost, "en") : "—"}</span>
+                            <span className="tabular-nums text-ink">{p.lastCost != null ? formatPrice(p.lastCost, locale) : "—"}</span>
                           </li>
                         ))}
                         {src.providers.length === 0 && <li>—</li>}
@@ -215,7 +216,7 @@ export function QuoteEditor({
                             <span>
                               {h.orderNumber} · {t(`quoteStatus.${h.status}`)}
                             </span>
-                            <span className="tabular-nums text-ink">{formatPrice(h.unitPrice, "en")}</span>
+                            <span className="tabular-nums text-ink">{formatPrice(h.unitPrice, locale)}</span>
                           </li>
                         ))}
                         {src.history.length === 0 && <li>—</li>}
@@ -247,15 +248,15 @@ export function QuoteEditor({
       </div>
 
       <dl className="grid gap-1.5 rounded-[12px] bg-primary-tint/60 p-4 text-[14px]">
-        <div className="flex justify-between"><dt className="text-muted">{t("subtotal")}</dt><dd className="font-semibold tabular-nums">{formatPrice(summary.subtotal, "en")}</dd></div>
-        <div className="flex justify-between"><dt className="text-muted">{t("deliveryFee")}</dt><dd className="font-semibold tabular-nums">{formatPrice(summary.deliveryFee, "en")}</dd></div>
-        <div className="flex justify-between text-[16px]"><dt className="font-semibold">{t("total")}</dt><dd className="font-bold tabular-nums">{formatPrice(summary.total, "en")}</dd></div>
-        <div className="flex justify-between border-t border-border pt-1.5"><dt className="text-muted">{t("margin")}</dt><dd className="tabular-nums">{summary.margin != null ? formatPrice(summary.margin, "en") : "—"}</dd></div>
+        <div className="flex justify-between"><dt className="text-muted">{t("subtotal")}</dt><dd className="font-semibold tabular-nums">{formatPrice(summary.subtotal, locale)}</dd></div>
+        <div className="flex justify-between"><dt className="text-muted">{t("deliveryFee")}</dt><dd className="font-semibold tabular-nums">{formatPrice(summary.deliveryFee, locale)}</dd></div>
+        <div className="flex justify-between text-[16px]"><dt className="font-semibold">{t("total")}</dt><dd className="font-bold tabular-nums">{formatPrice(summary.total, locale)}</dd></div>
+        <div className="flex justify-between border-t border-border pt-1.5"><dt className="text-muted">{t("margin")}</dt><dd className="tabular-nums">{summary.margin != null ? formatPrice(summary.margin, locale) : "—"}</dd></div>
       </dl>
 
       <ConfirmDialog
         title={last ? t("confirmRequoteTitle") : t("confirmTitle")}
-        body={t("confirmBody", { total: formatPrice(summary.total, "en"), hours })}
+        body={t("confirmBody", { total: formatPrice(summary.total, locale), hours })}
         confirmLabel={t("send")}
         cancelLabel={t("cancel")}
         onConfirm={send}

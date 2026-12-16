@@ -27,3 +27,14 @@ export function formatDate(iso: string, locale: Locale) {
 export function hoursUntil(iso: string, now = Date.now()) {
   return (new Date(iso).getTime() - now) / 3600e3;
 }
+
+/** Compact age for staff lists: "45 min", "26 h", "3 d" / "45 د", "26 س", "3 ي". */
+export function formatAge(iso: string, locale: Locale, now = Date.now()) {
+  const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60e3));
+  const ar = locale === "ar";
+  if (mins < 60) return ar ? `${mins} د` : `${mins} min`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 48) return ar ? `${hours} س` : `${hours} h`;
+  const days = Math.floor(hours / 24);
+  return ar ? `${days} ي` : `${days} d`;
+}
