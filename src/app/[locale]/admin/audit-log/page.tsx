@@ -85,7 +85,7 @@ export default async function AuditLogPage({ params, searchParams }: PageProps<"
                   <p className="text-[14px]">
                     <code className="rounded bg-neutral-bg px-1.5 py-0.5 text-[13px] font-semibold text-ink" dir="ltr">{e.action}</code>
                     {e.entityId && (
-                      <span className="ms-2 text-[12px] text-muted" dir="ltr" title={e.entityId}>
+                      <span className="ms-2 text-[12px] text-muted" dir="ltr" title={e.entityId} data-raw="">
                         {/^[0-9a-f-]{36}$/.test(e.entityId) ? e.entityId.slice(0, 8) : e.entityId}
                       </span>
                     )}

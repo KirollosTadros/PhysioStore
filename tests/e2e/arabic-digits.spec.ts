@@ -5,7 +5,8 @@ import { signInAdmin, sql } from "./helpers";
 // D9: Arabic pages show Arabic-Indic digits. Western digits are allowed only
 // inside identifiers people copy or type elsewhere: words with Latin letters,
 // "@" or "+" (order numbers like PS-1001, emails, model numbers), Egyptian
-// mobile numbers (01x xxxx xxxx), and form field values.
+// mobile numbers (01x xxxx xxxx), form field values, and elements marked
+// data-raw (audit log ids and stored values).
 
 const ids = JSON.parse(readFileSync(".demo/ids.json", "utf8")) as Record<string, string>;
 const phone = /^0?1[0125][\d ]{8,11}$/;
