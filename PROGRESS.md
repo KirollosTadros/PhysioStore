@@ -1,6 +1,6 @@
 # Progress (resume from here)
 
-Branch: `overnight-build`. Local stack: `supabase start` (images already pulled), `npm run dev`, `npm run demo:seed`.
+Branch: `main` on `KirollosTadros/PhysioStore` (CI runs on every push). Local stack: `supabase start` (images already pulled), `npm run dev`, `npm run demo:seed`.
 
 ## Done
 - [x] Step 1: Next.js 16 + Tailwind 4 theme (section 10 tokens), `/ar` + `/en` via next-intl, sample catalogue (seed.sql, SVG renders).

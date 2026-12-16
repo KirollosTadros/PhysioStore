@@ -1,6 +1,6 @@
 # Morning report: PhysioStore overnight build
 
-Branch `overnight-build` on the private GitHub repo `KirollosTadros/physio-store` (small commits, all pushed). Milestones M2 to M5 are done and run on local Supabase. As instructed, M6 and Paymob were not started. **There is no preview link** (blocker B1).
+Branch `main` on the public GitHub repo `KirollosTadros/PhysioStore` (moved there on 16 Dec; small commits, all pushed, CI green). Milestones M2 to M5 are done and run on local Supabase. As instructed, M6 and Paymob were not started. **There is no preview link** (blocker B1).
 
 ## What works
 
@@ -85,7 +85,7 @@ See `BLOCKERS.md`.
 
 ## Resources created
 
-- The private GitHub repo `KirollosTadros/physio-store`, branch `overnight-build`. The default branch `main` holds only the initial commit.
+- The public GitHub repo `KirollosTadros/PhysioStore` (default branch `main`, CI on). The earlier private repo `KirollosTadros/physio-store` still exists with the older history.
 - Local Docker containers named `supabase_*_physio-store`.
 - Nothing else: no cloud projects, no deployments, no domains, nothing paid. The Salary Bucket folder was only checked for file names and was not changed.
 

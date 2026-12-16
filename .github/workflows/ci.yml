@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, overnight-build]
+    branches: [main]
   pull_request:
 
 concurrency:
